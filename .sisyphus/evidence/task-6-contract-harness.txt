@@ -1,0 +1,98 @@
+# Task 6: Contract Test Harness Evidence
+
+**Created**: 2026-02-28
+**Task**: Add compatibility test harness for REST API contract testing
+
+## Deliverables Created
+
+### Directory Structure
+- `subsonic-main/src/test/java/net/sourceforge/subsonic/contract/` - Contract test package
+- `subsonic-main/src/test/resources/contract-fixtures/` - Golden fixtures directory
+
+### Base Test Classes
+
+1. **ContractTestCase.java** (161 lines)
+   - Abstract base class extending junit.framework.TestCase
+   - Provides fixture loading via `loadFixture(String)`
+   - XML normalization via `normalizeXml(String)`
+   - Response comparison via `assertXmlEquivalent(String, String)`
+   - Response status validation via `assertResponseStatus(Response, String)`
+   - Constants: REST_API_VERSION = "1.13.0"
+
+2. **XmlNormalizer.java** (185 lines)
+   - Normalizes timestamps to "NORMALIZED_TIMESTAMP" placeholder
+   - Normalizes whitespace (collapses multiple spaces)
+   - Removes namespace declarations
+   - Sorts elements for deterministic comparison
+   - Strips XML declarations
+   - Patterns for ISO 8601 timestamps and epoch millis
+
+3. **ResponseComparator.java** (180 lines)
+   - Compares XML responses with normalization
+   - Compares JSON responses with timestamp handling
+   - Configurable ignored fields and timestamp fields
+   - ComparisonResult inner class with match/mismatch status
+   - Difference reporting for debugging
+
+### Placeholder Test Classes
+
+1. **RouteAvailabilityContractHarness.java** (80 lines)
+   - Tests for endpoint availability
+   - Placeholder tests for ping, license, musicFolders
+   - Authentication requirement tests
+   - Version parameter validation
+
+2. **SchemaValidationContractHarness.java** (75 lines)
+   - Tests for XSD schema compliance
+   - Response structure validation
+   - Error response schema validation
+
+3. **GoldenResponseContractHarness.java** (100 lines)
+   - Tests for golden response matching
+   - XML normalization verification
+   - Response comparison with normalization
+   - Fixture loading tests
+
+### Golden Fixtures
+
+1. **ping-response.xml**
+   - Minimal successful ping response
+   - Status="ok", Version="1.13.0"
+
+2. **license-response.xml**
+   - License response with timestamp placeholder
+   - Valid license with expiration
+
+3. **error-response.xml**
+   - Generic error response
+   - Documents common error codes (0, 10, 20, 30, 40, 50, 60)
+
+4. **README.md**
+   - Documentation for fixture usage
+   - Normalization rules
+   - How to add new fixtures
+
+## Test Framework Details
+
+- Framework: JUnit 4.1 (extends junit.framework.TestCase)
+- Pattern: Follows existing DaoTestCaseBase style
+- No new dependencies required (uses existing JUnit)
+
+## Files Modified
+None - all new files, no production changes
+
+## Verification Status
+
+- [x] Directory structure created
+- [x] Base test classes created
+- [x] XML normalization utilities created
+- [x] Placeholder test files created
+- [x] Golden fixtures created
+- [ ] Maven test execution (expected to fail due to Java 25 + JAXB incompatibility)
+
+## Notes
+
+- Test classes use only standard Java and JUnit - no external dependencies
+- XML handling uses regex patterns for simplicity (no DOM parser required)
+- Fixtures target REST API version 1.13.0
+- All tests follow existing codebase conventions (JUnit 3-style TestCase extension)

@@ -1,0 +1,103 @@
+# Task 7: REST Golden Fixtures - Completion Evidence
+
+## Summary
+Created versioned golden REST response fixtures for contract testing, covering ping, getMusicFolders, getIndexes, and auth-failure cases.
+
+## Files Created
+
+### Directory Structure
+```
+subsonic-main/src/test/resources/contract-fixtures/rest/
+├── ping-response.xml
+├── getMusicFolders-response.xml
+├── getIndexes-response.xml
+└── auth-failure-response.xml
+```
+
+### Test Class
+```
+subsonic-main/src/test/java/net/sourceforge/subsonic/contract/RestGoldenFixtureTest.java
+```
+
+## Fixture Details
+
+### 1. ping-response.xml
+- **Endpoint**: /rest/ping.view
+- **Type**: Success response (empty body)
+- **Schema**: subsonic-rest-api.xsd Response complexType with no body element
+- **Key attributes**: status="ok", version="1.13.0"
+
+### 2. getMusicFolders-response.xml
+- **Endpoint**: /rest/getMusicFolders.view
+- **Type**: Success response with musicFolders body
+- **Schema**: MusicFolders, MusicFolder complexTypes
+- **Sample data**: 2 folders (Music, Podcasts)
+
+### 3. getIndexes-response.xml
+- **Endpoint**: /rest/getIndexes.view
+- **Type**: Success response with indexes body
+- **Schema**: Indexes, Index, Artist complexTypes
+- **Sample data**: 2 index groups (A, B) with sample artists
+- **Timestamp handling**: Uses NORMALIZED_TIMESTAMP placeholder
+
+### 4. auth-failure-response.xml
+- **Type**: Error response
+- **Schema**: Response with Error child element
+- **Error code**: 40 (NOT_AUTHENTICATED)
+- **Message**: "Wrong username or password."
+
+## Test Class: RestGoldenFixtureTest.java
+
+### Test Methods
+1. `testPingResponseFixture()` - Validates ping fixture structure
+2. `testGetMusicFoldersResponseFixture()` - Validates music folders fixture
+3. `testGetIndexesResponseFixture()` - Validates indexes fixture
+4. `testAuthFailureResponseFixture()` - Validates auth failure fixture
+5. `testAllFixturesAreWellFormedXml()` - Validates XML well-formedness
+6. `testFixtureTimestampNormalization()` - Validates timestamp handling
+7. `testFixtureNamespaceConformance()` - Validates namespace usage
+
+### Design Decisions
+- Extends `ContractTestCase` from Task 6
+- Uses JUnit 3 style (extends TestCase) to match existing codebase
+- Uses `loadRestFixture()` helper for fixture loading
+- Tests structural validation, not full schema validation (deferred)
+
+## Verification Commands
+
+```bash
+# List REST fixtures
+ls subsonic-main/src/test/resources/contract-fixtures/rest | grep -E "ping|getMusicFolders|getIndexes|auth"
+
+# Output:
+# auth-failure-response.xml
+# getIndexes-response.xml
+# getMusicFolders-response.xml
+# ping-response.xml
+```
+
+## Schema Conformance
+
+All fixtures conform to subsonic-rest-api.xsd version 1.13.0:
+- Required attributes: status, version
+- Namespace: xmlns="http://subsonic.org/restapi"
+- Response body: One of the defined complexTypes or error element
+
+## Error Codes Reference (from RESTController.ErrorCode)
+
+| Code | Name | Message |
+|------|------|---------|
+| 0 | GENERIC | A generic error |
+| 10 | MISSING_PARAMETER | Required parameter is missing |
+| 20 | PROTOCOL_MISMATCH_CLIENT_TOO_OLD | Client must upgrade |
+| 30 | PROTOCOL_MISMATCH_SERVER_TOO_OLD | Server must upgrade |
+| 40 | NOT_AUTHENTICATED | Wrong username or password |
+| 50 | NOT_AUTHORIZED | User is not authorized |
+| 60 | NOT_LICENSED | Trial period expired |
+| 70 | NOT_FOUND | Requested data was not found |
+
+## Notes
+- Fixtures use representative sample data, not production data
+- Timestamps use NORMALIZED_TIMESTAMP placeholder for reproducibility
+- Fixtures are self-documenting with XML comments
+- Tests validate structural conformance, not business logic

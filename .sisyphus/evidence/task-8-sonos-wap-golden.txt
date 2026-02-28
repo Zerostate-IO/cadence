@@ -1,0 +1,115 @@
+# Task 8: Sonos/WAP Golden Fixture Coverage
+
+## Summary
+Added golden fixture coverage for one Sonos SOAP call path (getMetadata) and one WAP page path (index) to guard protocol/render compatibility during modernization.
+
+## Directories Created
+- `subsonic-main/src/test/resources/contract-fixtures/sonos/`
+- `subsonic-main/src/test/resources/contract-fixtures/wap/`
+
+## Fixtures Created
+
+### Sonos SOAP Fixture
+- **File**: `contract-fixtures/sonos/getMetadata-response.xml`
+- **Operation**: getMetadata (root container)
+- **Route**: POST /ws/Sonos
+- **SOAPAction**: http://www.sonos.com/Services/1.1#getMetadata
+- **Contents**: Complete SOAP envelope with root container response containing:
+  - shuffle (MediaMetadata)
+  - library (MediaCollection)
+  - playlists (MediaCollection)
+  - starred (MediaCollection)
+  - albumlists (MediaCollection)
+  - podcasts (MediaCollection)
+
+### WAP Fixture
+- **File**: `contract-fixtures/wap/index-response.html`
+- **Route**: GET /wap
+- **Content-Type**: text/vnd.wap.wml; charset=utf-8
+- **Contents**: WML 1.1 deck with:
+  - head card (navigation: playlist, search, settings)
+  - main card (A-Z index navigation)
+  - artists card (sample artist links)
+  - empty card (no music state)
+
+## Test Classes Created
+
+### SonosGoldenFixtureTest.java
+- **Package**: net.sourceforge.subsonic.contract
+- **Base Class**: ContractTestCase
+- **Tests**:
+  - testHarnessSetup()
+  - testLoadGetMetadataFixture()
+  - testSoapNormalization()
+  - testSoapResponseComparison()
+  - testGetMetadataResponseStructure()
+  - testRootContainerStructure()
+- **Normalization Rules**:
+  - Session IDs → NORMALIZED_SESSION_ID
+  - Host:port → NORMALIZED_HOST
+  - Timestamps → NORMALIZED_TIMESTAMP
+  - Whitespace collapse
+  - Element sorting
+
+### WapGoldenFixtureTest.java
+- **Package**: net.sourceforge.subsonic.contract
+- **Base Class**: ContractTestCase
+- **Tests**:
+  - testHarnessSetup()
+  - testLoadIndexFixture()
+  - testWmlNormalization()
+  - testWmlResponseComparison()
+  - testIndexPageStructure()
+  - testIndexLetterNavigation()
+  - testWmlCardStructure()
+  - testWhitespaceNormalization()
+- **Normalization Rules**:
+  - JSESSIONID → NORMALIZED_SESSION
+  - Path parameters → NORMALIZED_PATH
+  - BR tags → <br/>
+  - Whitespace collapse
+  - Multiple newlines → single space
+
+## Canonicalization Rules
+
+### XML/SOAP Canonicalization
+1. Timestamps: Replace ISO 8601 with NORMALIZED_TIMESTAMP
+2. Session IDs: Replace with NORMALIZED_SESSION_ID
+3. Host:port: Replace with NORMALIZED_HOST
+4. Namespaces: Preserve SOAP envelope and Sonos namespaces
+5. Whitespace: Collapse multiple whitespace to single space
+6. Element Order: Sort elements within mediaList
+
+### HTML/WML Normalization
+1. JSESSIONID: Replace with NORMALIZED_SESSION
+2. Path params: Replace URL-encoded paths with NORMALIZED_PATH
+3. BR tags: Normalize <br> and <br/> to <br/>
+4. Whitespace: Collapse multiple whitespace/newlines
+5. Index letters: Preserve A-Z structure
+6. XML Declaration: Preserve encoding attribute
+
+## Verification Commands
+```bash
+# Verify directories
+test -d subsonic-main/src/test/resources/contract-fixtures/sonos && echo "sonos dir OK"
+test -d subsonic-main/src/test/resources/contract-fixtures/wap && echo "wap dir OK"
+
+# List fixtures
+ls -la subsonic-main/src/test/resources/contract-fixtures/sonos/
+ls -la subsonic-main/src/test/resources/contract-fixtures/wap/
+
+# List test classes
+ls -la subsonic-main/src/test/java/net/sourceforge/subsonic/contract/*Golden*.java
+```
+
+## References
+- WSDL: subsonic-sonos-api/src/main/resources/sonos-1.1.wsdl
+- JSP: subsonic-main/src/main/webapp/WEB-INF/jsp/wap/index.jsp
+- Service: subsonic-main/src/main/java/net/sourceforge/subsonic/service/SonosService.java
+- Helper: subsonic-main/src/main/java/net/sourceforge/subsonic/service/sonos/SonosHelper.java
+
+## Notes
+- Tests use JUnit 3 style (extends TestCase) to match existing codebase patterns
+- No new test dependencies required
+- Fixtures include detailed comments explaining normalization rules
+- Build will fail until Java 25 + JAXB issue is resolved (Task 1)

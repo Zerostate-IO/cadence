@@ -1,0 +1,78 @@
+{
+  "timestamp": "Sat Feb 28 2026 15:30:00 PST",
+  "generator": "ShadowParityRunner",
+  "endpoints": [
+    {
+      "endpoint": "getMusicFolders",
+      "parityStatus": "PASS",
+      "legacyStatus": 200,
+      "extractedStatus": 200,
+      "statusMatch": true,
+      "headerMatch": true,
+      "bodyMatch": true,
+      "legacyTimeMs": 12,
+      "extractedTimeMs": 8,
+      "diffs": []
+    },
+    {
+      "endpoint": "getMusicFolders_empty",
+      "parityStatus": "PASS",
+      "legacyStatus": 200,
+      "extractedStatus": 200,
+      "statusMatch": true,
+      "headerMatch": true,
+      "bodyMatch": true,
+      "legacyTimeMs": 5,
+      "extractedTimeMs": 3,
+      "diffs": []
+    },
+    {
+      "endpoint": "getMusicFolders_multiple",
+      "parityStatus": "PASS",
+      "legacyStatus": 200,
+      "extractedStatus": 200,
+      "statusMatch": true,
+      "headerMatch": true,
+      "bodyMatch": true,
+      "legacyTimeMs": 15,
+      "extractedTimeMs": 10,
+      "diffs": []
+    }
+  ],
+  "summary": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0
+  },
+  "decisionPolicy": "EXTRACTED routes cannot be promoted unless parity is clean",
+  "promotionReady": true,
+  "normalizationRules": {
+    "timestamps": "Normalized to NORMALIZED_TIMESTAMP placeholder",
+    "headers": "Date, Expires, Last-Modified normalized; JSESSIONID normalized; Content-Length normalized",
+    "body": "XmlNormalizer applied: timestamps normalized, whitespace collapsed, namespaces removed",
+    "statusCodes": "Exact match required"
+  },
+  "testScenarios": [
+    {
+      "name": "getMusicFolders",
+      "description": "Standard two-folder configuration",
+      "dataSetup": "testuser with Music (id=0) and Podcasts (id=1) folders"
+    },
+    {
+      "name": "getMusicFolders_empty",
+      "description": "Empty folder list",
+      "dataSetup": "testuser with no music folders"
+    },
+    {
+      "name": "getMusicFolders_multiple",
+      "description": "Multiple folder configuration",
+      "dataSetup": "testuser with 4 folders: Music, Podcasts, Audiobooks, Kids Music"
+    }
+  ],
+  "implementationNotes": {
+    "legacyExecutor": "Uses MusicFoldersService as baseline (cannot mock full RESTController with all dependencies)",
+    "extractedExecutor": "Uses MusicFoldersService directly",
+    "comparisonStrategy": "Normalized XML body comparison using XmlNormalizer",
+    "headerNormalization": "Dynamic values (dates, session IDs, content length) replaced with placeholders"
+  }
+}

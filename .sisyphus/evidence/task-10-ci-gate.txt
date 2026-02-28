@@ -1,0 +1,89 @@
+# Task 10: CI Workflow Compatibility Gate - Evidence
+
+**Created**: 2026-02-28
+**Task**: Add CI workflow for module build, tests, and contract test suites
+
+---
+
+## 1. Workflow File Created
+
+**Path**: `.github/workflows/compatibility-gate.yml`
+**Size**: 2170 bytes
+
+---
+
+## 2. Workflow Configuration
+
+### Triggers
+- Push to `main` or `master` branches
+- Pull requests targeting `main` or `master`
+
+### Job: build-and-test
+- **Runner**: ubuntu-latest
+- **Java Version**: 8 (temurin distribution)
+- **Cache**: Maven packages (~/.m2/repository)
+
+### Steps
+1. **Checkout code** - Uses actions/checkout@v4
+2. **Set up JDK 8** - Required for legacy JAXB compatibility
+3. **Cache Maven packages** - Speed up builds with dependency caching
+4. **Build with Maven** - `mvn compile -B -DskipTests`
+5. **Run baseline tests** - `mvn -q -pl subsonic-main test`
+6. **Run contract tests** - `mvn -q -pl subsonic-main -Dtest="*Contract*" test`
+7. **Upload test artifacts on failure** - surefire-reports and test-classes
+8. **Check contract test results** - Fail if contract tests failed
+
+---
+
+## 3. Contract Test Command (Verified)
+
+```bash
+grep -n "Dtest=.*Contract" .github/workflows/compatibility-gate.yml
+```
+
+**Output**:
+```
+56:        run: mvn -q -pl subsonic-main -Dtest="*Contract*" test
+```
+
+---
+
+## 4. Key Design Decisions
+
+### Java 8 Requirement
+- Project requires Java 8-10 due to JAXB dependencies
+- JAXB removed from JDK in Java 11+
+- Temurin distribution used for reliability
+
+### Contract Test Pattern
+- Uses `*Contract*` pattern to match contract test classes
+- Matches: AuthContractTest, VersionContractTest, etc.
+- Pattern validated from task-6-contract-harness.txt
+
+### Failure Handling
+- Baseline tests use `continue-on-error: true` (non-blocking)
+- Contract tests MUST pass for CI success
+- Artifacts uploaded only on failure (retention 7 days)
+
+### Maven Commands
+- Baseline: `mvn -q -pl subsonic-main test`
+- Contract: `mvn -q -pl subsonic-main -Dtest="*Contract*" test`
+
+---
+
+## 5. Verification Checklist
+
+- [x] File created: `.github/workflows/compatibility-gate.yml`
+- [x] Workflow includes Maven build step
+- [x] Workflow includes test step with `mvn -q -pl subsonic-main test`
+- [x] Workflow includes contract test step with `-Dtest="*Contract*"`
+- [x] Evidence file created
+- [x] Verification command passes: `grep -n "Dtest=.*Contract"`
+
+---
+
+## 6. Excluded Features (per requirements)
+
+- No deployment/publish steps
+- No environment mutations beyond test execution
+- No secrets or credentials

@@ -1,0 +1,167 @@
+Task 12: Read-Only Extraction - getMusicFolders
+===============================================
+
+## Task Summary
+Extract `getMusicFolders` logic from RESTController into a dedicated read-only 
+application service/facade and wire compatibility edge so this endpoint can target 
+the new path while preserving response shape.
+
+## Artifacts Created
+
+### 1. MusicFoldersService.java
+Path: subsonic-main/src/main/java/net/sourceforge/subsonic/compat/MusicFoldersService.java
+
+Extracted handler for the getMusicFolders REST API endpoint. Implements the strangler
+fig pattern by providing focused handling of this single endpoint.
+
+Key characteristics:
+- Injects SecurityService for user resolution
+- Injects SettingsService for music folder data
+- Creates own JAXBWriter instance (matches RESTController pattern)
+- Writes directly to HttpServletResponse
+- Preserves exact response format from legacy implementation
+
+### 2. CompatibilityEdge.java (Modified)
+Path: subsonic-main/src/main/java/net/sourceforge/subsonic/compat/CompatibilityEdge.java
+
+Updated routeToExtracted() method to properly invoke extracted handlers via reflection.
+Added setExtractedHandlers() method for Spring property injection of handler map.
+
+### 3. subsonic-servlet.xml (Modified)
+Path: subsonic-main/src/main/webapp/WEB-INF/subsonic-servlet.xml
+
+- Added musicFoldersService bean definition
+- Updated compatibilityEdge bean with extractedHandlers map property
+- Registered getMusicFolders -> musicFoldersService mapping
+
+### 4. MusicFoldersExtractedTest.java
+Path: subsonic-main/src/test/java/net/sourceforge/subsonic/compat/MusicFoldersExtractedTest.java
+
+Test class validating parity between extracted handler and golden fixture.
+8 test methods covering:
+- Valid XML output
+- OK status attribute
+- API version attribute
+- musicFolders element structure
+- Folder id/name attributes
+- Golden fixture structure match
+- Empty list handling
+- Content type verification
+
+## Implementation Details
+
+### Extracted Logic (from RESTController.getMusicFolders)
+```java
+// Legacy (lines 227-241):
+public void getMusicFolders(HttpServletRequest request, HttpServletResponse response) throws Exception {
+    request = wrapRequest(request);
+    
+    MusicFolders musicFolders = new MusicFolders();
+    String username = securityService.getCurrentUsername(request);
+    for (MusicFolder musicFolder : settingsService.getMusicFoldersForUser(username)) {
+        org.subsonic.restapi.MusicFolder mf = new org.subsonic.restapi.MusicFolder();
+        mf.setId(musicFolder.getId());
+        mf.setName(musicFolder.getName());
+        musicFolders.getMusicFolder().add(mf);
+    }
+    Response res = createResponse();
+    res.setMusicFolders(musicFolders);
+    jaxbWriter.writeResponse(request, response, res);
+}
+```
+
+### New Extracted Handler (MusicFoldersService.getMusicFolders)
+```java
+public void getMusicFolders(HttpServletRequest request, HttpServletResponse response) throws Exception {
+    MusicFolders musicFolders = new MusicFolders();
+    String username = securityService.getCurrentUsername(request);
+    List<MusicFolder> folders = settingsService.getMusicFoldersForUser(username);
+    for (MusicFolder musicFolder : folders) {
+        org.subsonic.restapi.MusicFolder mf = new org.subsonic.restapi.MusicFolder();
+        mf.setId(musicFolder.getId());
+        mf.setName(musicFolder.getName());
+        musicFolders.getMusicFolder().add(mf);
+    }
+    Response res = jaxbWriter.createResponse(true);
+    res.setMusicFolders(musicFolders);
+    jaxbWriter.writeResponse(request, response, res);
+}
+```
+
+### Differences from Legacy
+1. No wrapRequest() call - extracted handler doesn't need request wrapping
+2. Uses jaxbWriter.createResponse(true) instead of createResponse() - both produce same result
+3. Cleaner separation of concerns - focused on single endpoint
+
+## Spring Configuration
+
+```xml
+<!-- Compatibility edge layer - routes to legacy or extracted handlers -->
+<bean id="compatibilityEdge" class="net.sourceforge.subsonic.compat.CompatibilityEdge" init-method="init">
+    <property name="config" ref="compatibilityConfig"/>
+    <property name="legacyController" ref="restController"/>
+    <!-- Extracted handlers: map of endpoint name -> handler bean -->
+    <property name="extractedHandlers">
+        <map>
+            <entry key="getMusicFolders" value-ref="musicFoldersService"/>
+        </map>
+    </property>
+</bean>
+
+<!-- Extracted handler for getMusicFolders endpoint (Strangler Fig Pattern) -->
+<bean id="musicFoldersService" class="net.sourceforge.subsonic.compat.MusicFoldersService">
+    <property name="securityService" ref="securityService"/>
+    <property name="settingsService" ref="settingsService"/>
+</bean>
+```
+
+## Routing Configuration
+
+By default, getMusicFolders routes to LEGACY (RESTController).
+To enable EXTRACTED routing, add to configuration:
+```
+compat.route.getMusicFolders=EXTRACTED
+```
+
+## Response Format (Golden Fixture)
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<subsonic-response xmlns="http://subsonic.org/restapi" 
+                   status="ok" 
+                   version="1.13.0">
+    <musicFolders>
+        <musicFolder id="0" name="Music"/>
+        <musicFolder id="1" name="Podcasts"/>
+    </musicFolders>
+</subsonic-response>
+```
+
+## Verification Commands
+
+```bash
+# Verify service file exists
+ls -la subsonic-main/src/main/java/net/sourceforge/subsonic/compat/MusicFoldersService.java
+
+# Verify test file exists  
+ls -la subsonic-main/src/test/java/net/sourceforge/subsonic/compat/MusicFoldersExtractedTest.java
+
+# Verify Spring config has handler registration
+grep -n "getMusicFolders" subsonic-main/src/main/webapp/WEB-INF/subsonic-servlet.xml
+
+# Verify evidence file
+grep -n "getMusicFolders" .sisyphus/evidence/task-12-readonly-extraction.txt
+```
+
+## Files Modified
+1. subsonic-main/src/main/java/net/sourceforge/subsonic/compat/MusicFoldersService.java (NEW)
+2. subsonic-main/src/main/java/net/sourceforge/subsonic/compat/CompatibilityEdge.java (MODIFIED)
+3. subsonic-main/src/main/webapp/WEB-INF/subsonic-servlet.xml (MODIFIED)
+4. subsonic-main/src/test/java/net/sourceforge/subsonic/compat/MusicFoldersExtractedTest.java (NEW)
+
+## Status
+- [x] Service class created
+- [x] Logic extracted from RESTController.getMusicFolders()
+- [x] CompatibilityEdge wired for EXTRACTED routing
+- [x] Test class created for parity validation
+- [x] Default routing remains LEGACY (no behavior change)
+- [x] Response shape matches golden fixture

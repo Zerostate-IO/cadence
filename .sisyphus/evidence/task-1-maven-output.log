@@ -1,0 +1,159 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Subsonic                                                           [pom]
+[INFO] Subsonic REST API                                                  [jar]
+[INFO] Sonos API                                                          [jar]
+[INFO] Subsonic Main                                                      [war]
+[INFO] 
+[INFO] -----------------< net.sourceforge.subsonic:subsonic >------------------
+[INFO] Building Subsonic 5.3                                              [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] -------------< net.sourceforge.subsonic:subsonic-rest-api >-------------
+[INFO] Building Subsonic REST API 5.3                                     [2/4]
+[INFO]   from subsonic-rest-api/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jaxb2:0.8.3:generate (default) @ subsonic-rest-api ---
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Subsonic 5.3:
+[INFO] 
+[INFO] Subsonic ........................................... SUCCESS [  0.031 s]
+[INFO] Subsonic REST API .................................. FAILURE [  0.250 s]
+[INFO] Sonos API .......................................... SKIPPED
+[INFO] Subsonic Main ...................................... SKIPPED
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.342 s
+[INFO] Finished at: 2026-02-28T13:56:37-08:00
+[INFO] ------------------------------------------------------------------------
+---------------------------------------------------
+constituent[0]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/conf/logging/
+constituent[1]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/httpcore-4.4.16.jar
+constituent[2]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/org.eclipse.sisu.inject-0.9.0.M4.jar
+constituent[3]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/maven-slf4j-provider-3.9.12.jar
+constituent[4]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/plexus-sec-dispatcher-2.0.jar
+constituent[5]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/slf4j-api-1.7.36.jar
+constituent[6]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/aopalliance-1.0.jar
+constituent[7]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/gson-2.13.2.jar
+constituent[8]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/javax.annotation-api-1.3.2.jar
+constituent[9]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/maven-resolver-transport-wagon-1.9.25.jar
+constituent[10]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/guice-5.1.0-classes.jar
+constituent[11]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/maven-resolver-transport-http-1.9.25.jar
+constituent[12]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/org.eclipse.sisu.plexus-0.9.0.M4.jar
+constituent[13]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/maven-repository-metadata-3.9.12.jar
+constituent[14]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/wagon-http-3.5.3.jar
+constituent[15]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/maven-model-builder-3.9.12.jar
+constituent[16]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/plexus-cipher-2.0.jar
+constituent[17]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/maven-compat-3.9.12.jar
+constituent[18]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/jspecify-1.0.0.jar
+constituent[19]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/plexus-utils-3.6.0.jar
+constituent[20]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/plexus-component-annotations-2.2.0.jar
+constituent[21]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/maven-plugin-api-3.9.12.jar
+constituent[22]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/jcl-over-slf4j-1.7.36.jar
+constituent[23]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/failureaccess-1.0.3.jar
+constituent[24]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/maven-builder-support-3.9.12.jar
+constituent[25]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/maven-core-3.9.12.jar
+constituent[26]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/maven-resolver-api-1.9.25.jar
+constituent[27]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/maven-resolver-provider-3.9.12.jar
+constituent[28]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/maven-resolver-transport-file-1.9.25.jar
+constituent[29]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/maven-resolver-impl-1.9.25.jar
+constituent[30]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/wagon-file-3.5.3.jar
+constituent[31]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/wagon-http-shared-3.5.3.jar
+constituent[32]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/asm-9.9.jar
+constituent[33]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/maven-embedder-3.9.12.jar
+constituent[34]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/maven-model-3.9.12.jar
+constituent[35]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/maven-resolver-util-1.9.25.jar
+constituent[36]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/error_prone_annotations-2.41.0.jar
+constituent[37]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/maven-artifact-3.9.12.jar
+constituent[38]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/wagon-provider-api-3.5.3.jar
+constituent[39]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/maven-settings-3.9.12.jar
+constituent[40]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/plexus-interpolation-1.29.jar
+constituent[41]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/maven-resolver-spi-1.9.25.jar
+constituent[42]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/jansi-2.4.2.jar
+constituent[43]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/maven-shared-utils-3.4.2.jar
+constituent[44]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/maven-resolver-connector-basic-1.9.25.jar
+constituent[45]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/maven-resolver-named-locks-1.9.25.jar
+constituent[46]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/javax.inject-1.jar
+constituent[47]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/httpclient-4.5.14.jar
+constituent[48]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/guava-33.5.0-jre.jar
+constituent[49]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/commons-codec-1.20.0.jar
+constituent[50]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/maven-settings-builder-3.9.12.jar
+constituent[51]: file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/commons-cli-1.11.0.jar
+---------------------------------------------------
+Exception in thread "main" java.lang.Error: java.lang.reflect.InvocationTargetException
+	at com.sun.tools.xjc.reader.Ring.get(Ring.java:113)
+	at com.sun.tools.xjc.reader.xmlschema.BGMBuilder.<init>(BGMBuilder.java:147)
+	at com.sun.tools.xjc.reader.xmlschema.BGMBuilder.build(BGMBuilder.java:117)
+	at com.sun.tools.xjc.ModelLoader.annotateXMLSchema(ModelLoader.java:425)
+	at com.sun.tools.xjc.ModelLoader.load(ModelLoader.java:174)
+	at com.sun.tools.xjc.ModelLoader.load(ModelLoader.java:119)
+	at org.jvnet.mjiip.v_2_2.XJC22Mojo.loadModel(XJC22Mojo.java:54)
+	at org.jvnet.mjiip.v_2_2.XJC22Mojo.doExecute(XJC22Mojo.java:44)
+	at org.jvnet.mjiip.v_2_2.XJC22Mojo.doExecute(XJC22Mojo.java:29)
+	at org.jvnet.jaxb2.maven2.RawXJC2Mojo.doExecute(RawXJC2Mojo.java:318)
+	at org.jvnet.jaxb2.maven2.RawXJC2Mojo.execute(RawXJC2Mojo.java:160)
+	at org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo(DefaultBuildPluginManager.java:126)
+	at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2(MojoExecutor.java:328)
+	at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute(MojoExecutor.java:316)
+	at org.apache.maven.lifecycle.internal.MojoExecutor.execute(MojoExecutor.java:212)
+	at org.apache.maven.lifecycle.internal.MojoExecutor.execute(MojoExecutor.java:174)
+	at org.apache.maven.lifecycle.internal.MojoExecutor.access$000(MojoExecutor.java:75)
+	at org.apache.maven.lifecycle.internal.MojoExecutor$1.run(MojoExecutor.java:162)
+	at org.apache.maven.plugin.DefaultMojosExecutionStrategy.execute(DefaultMojosExecutionStrategy.java:39)
+	at org.apache.maven.lifecycle.internal.MojoExecutor.execute(MojoExecutor.java:159)
+	at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject(LifecycleModuleBuilder.java:105)
+	at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject(LifecycleModuleBuilder.java:73)
+	at org.apache.maven.lifecycle.internal.builder.singlethreaded.SingleThreadedBuilder.build(SingleThreadedBuilder.java:53)
+	at org.apache.maven.lifecycle.internal.LifecycleStarter.execute(LifecycleStarter.java:118)
+	at org.apache.maven.DefaultMaven.doExecute(DefaultMaven.java:261)
+	at org.apache.maven.DefaultMaven.doExecute(DefaultMaven.java:173)
+	at org.apache.maven.DefaultMaven.execute(DefaultMaven.java:101)
+	at org.apache.maven.cli.MavenCli.execute(MavenCli.java:919)
+	at org.apache.maven.cli.MavenCli.doMain(MavenCli.java:285)
+	at org.apache.maven.cli.MavenCli.main(MavenCli.java:207)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced(Launcher.java:255)
+	at org.codehaus.plexus.classworlds.launcher.Launcher.launch(Launcher.java:201)
+	at org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode(Launcher.java:361)
+	at org.codehaus.plexus.classworlds.launcher.Launcher.main(Launcher.java:314)
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at com.sun.tools.xjc.reader.Ring.get(Ring.java:102)
+	... 35 more
+Caused by: java.lang.Error: java.lang.reflect.InvocationTargetException
+	at com.sun.tools.xjc.reader.Ring.get(Ring.java:113)
+	at com.sun.tools.xjc.reader.xmlschema.BindingComponent.getClassSelector(BindingComponent.java:65)
+	at com.sun.tools.xjc.reader.xmlschema.ColorBinder.<init>(ColorBinder.java:62)
+	at com.sun.tools.xjc.reader.xmlschema.BindGreen.<init>(BindGreen.java:63)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	... 38 more
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at com.sun.tools.xjc.reader.Ring.get(Ring.java:102)
+	... 42 more
+Caused by: java.lang.NoClassDefFoundError: javax/activation/MimeTypeParseException
+	at java.base/java.lang.Class.getDeclaredConstructors0(Native Method)
+	at java.base/java.lang.Class.privateGetDeclaredConstructors(Class.java:2985)
+	at java.base/java.lang.Class.getConstructor0(Class.java:3180)
+	at java.base/java.lang.Class.getDeclaredConstructor(Class.java:2491)
+	at com.sun.tools.xjc.reader.Ring.get(Ring.java:100)
+	at com.sun.tools.xjc.reader.xmlschema.DefaultClassBinder.<init>(DefaultClassBinder.java:98)
+	at com.sun.tools.xjc.reader.xmlschema.ClassSelector.<init>(ClassSelector.java:214)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	... 45 more
+Caused by: java.lang.ClassNotFoundException: javax.activation.MimeTypeParseException
+	at org.codehaus.plexus.classworlds.strategy.SelfFirstStrategy.loadClass(SelfFirstStrategy.java:42)
+	at org.codehaus.plexus.classworlds.realm.ClassRealm.unsynchronizedLoadClass(ClassRealm.java:225)
+	at org.codehaus.plexus.classworlds.realm.ClassRealm.loadClass(ClassRealm.java:210)
+	at org.codehaus.plexus.classworlds.realm.ClassRealm.loadClass(ClassRealm.java:205)
+	... 53 more
