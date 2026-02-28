@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE wml PUBLIC "-//WAPFORUM//DTD WML 1.1//EN" "http://www.wapforum.org/DTD/wml_1.1.xml">
+<!--
+  Golden fixture for WAP index page response.
+  
+  This fixture represents the typical WML output from the /wap route,
+  which serves legacy mobile browsers using WAP/WML 1.1 format.
+  
+  HTML Normalization Rules for Comparison:
+  =======================================
+  1. Whitespace: Collapse multiple whitespace/newlines to single space
+  2. Dynamic URLs: JSESSIONID and session parameters vary
+     - Normalize by replacing session IDs with NORMALIZED_SESSION
+  3. Dynamic Links: URL-encoded path parameters contain user-specific data
+     - Normalize path values in href attributes
+  4. Locale Text: Message bundle keys may vary by locale
+     - Text content is preserved as literal (use consistent locale for tests)
+  5. Index Letters: A-Z navigation varies based on music library content
+     - Normalize to predictable set for comparison
+  6. Self-closing tags: Normalize <br/> vs <br> inconsistency
+  7. XML Declaration: Preserve encoding attribute
+  
+  WML Reference: WAP 1.1 specification
+  Route: GET /wap
+  
+  Note: WAP uses WML (Wireless Markup Language) with "card" elements
+  instead of HTML "body" elements. Multiple cards can exist in one deck.
+  
+  JSP Template: WEB-INF/jsp/wap/index.jsp
+  Content-Type: text/vnd.wap.wml; charset=utf-8
+-->
+<wml>
+  <!-- Header card with common navigation - normalized -->
+  <card id="head" title="Subsonic">
+    <p>
+      <small>
+        <b><a href="/wap/playlist.view">[Playlist]</a></b><br/>
+        <b><a href="/wap/search.view">[Search]</a></b><br/>
+        <b><a href="/wap/settings.view">[Settings]</a></b><br/>
+      </small>
+    </p>
+  </card>
+
+  <!-- Main navigation card - normalized index letters -->
+  <card id="main" title="Subsonic" newcontext="false">
+    <p>
+      <small>
+        <!-- Index navigation - A-Z links for browsing artists -->
+        <!-- NORMALIZED: Original letters depend on music library content -->
+        <a href="/wap/index.view?index=A">A</a>
+        <a href="/wap/index.view?index=B">B</a>
+        <a href="/wap/index.view?index=C">C</a>
+        <a href="/wap/index.view?index=D">D</a>
+        <a href="/wap/index.view?index=E">E</a>
+        <a href="/wap/index.view?index=F">F</a>
+        <a href="/wap/index.view?index=G">G</a>
+        <a href="/wap/index.view?index=H">H</a>
+        <a href="/wap/index.view?index=I">I</a>
+        <a href="/wap/index.view?index=J">J</a>
+        <a href="/wap/index.view?index=K">K</a>
+        <a href="/wap/index.view?index=L">L</a>
+        <a href="/wap/index.view?index=M">M</a>
+        <a href="/wap/index.view?index=N">N</a>
+        <a href="/wap/index.view?index=O">O</a>
+        <a href="/wap/index.view?index=P">P</a>
+        <a href="/wap/index.view?index=Q">Q</a>
+        <a href="/wap/index.view?index=R">R</a>
+        <a href="/wap/index.view?index=S">S</a>
+        <a href="/wap/index.view?index=T">T</a>
+        <a href="/wap/index.view?index=U">U</a>
+        <a href="/wap/index.view?index=V">V</a>
+        <a href="/wap/index.view?index=W">W</a>
+        <a href="/wap/index.view?index=X">X</a>
+        <a href="/wap/index.view?index=Y">Y</a>
+        <a href="/wap/index.view?index=Z">Z</a>
+      </small>
+    </p>
+  </card>
+
+  <!-- Artist list card - shown when an index letter is selected -->
+  <!-- NORMALIZED: Sample artist entries with placeholder paths -->
+  <card id="artists" title="Artists">
+    <p>
+      <small>
+        <!-- Artist links - path values are URL-encoded and user-specific -->
+        <!-- NORMALIZED: Replace actual paths with NORMALIZED_PATH -->
+        <a href="/wap/browse.view?path=NORMALIZED_PATH">Sample Artist One</a><br/>
+        <a href="/wap/browse.view?path=NORMALIZED_PATH">Sample Artist Two</a><br/>
+        <a href="/wap/browse.view?path=NORMALIZED_PATH">Sample Artist Three</a><br/>
+      </small>
+    </p>
+  </card>
+
+  <!-- Error/empty state card -->
+  <card id="empty" title="No Music">
+    <p>
+      <small>
+        <!-- Message shown when no music is found -->
+        No music found.
+      </small>
+    </p>
+  </card>
+</wml>

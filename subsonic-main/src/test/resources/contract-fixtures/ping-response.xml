@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Golden fixture for REST API ping response.
+  
+  This file represents the expected XML response for a successful ping request.
+  Actual responses should match this structure after normalization.
+  
+  Endpoints tested: /rest/ping.view
+  API Version: 1.13.0
+-->
+<subsonic-response xmlns="http://subsonic.org/restapi" 
+                   status="ok" 
+                   version="1.13.0"/>

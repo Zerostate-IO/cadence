@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Golden fixture for REST API error response.
+  
+  This file represents the expected XML response when an error occurs.
+  Error codes are defined in RESTController.ErrorCode enum.
+  
+  Common error codes:
+    0  - Generic error
+    10 - Required parameter missing
+    20 - Incompatible protocol version
+    30 - Incompatible client version
+    40 - Wrong username or password
+    50 - User not authorized
+    60 - Trial period expired
+  
+  API Version: 1.13.0
+-->
+<subsonic-response xmlns="http://subsonic.org/restapi" 
+                   status="failed" 
+                   version="1.13.0">
+    <error code="0" message="A generic error occurred."/>
+</subsonic-response>

@@ -397,7 +397,35 @@
         <property name="coverArtController" ref="coverArtController"/>
         <property name="avatarController" ref="avatarController"/>
         <property name="userSettingsController" ref="userSettingsController"/>
-        <property name="leftController" ref="leftController"/>
+    </bean>
+
+    <!-- ============================================================ -->
+    <!-- Compatibility Edge Layer (Strangler Fig Pattern)            -->
+    <!-- ============================================================ -->
+    
+    <!-- Compatibility configuration for route targeting -->
+    <bean id="compatibilityConfig" class="net.sourceforge.subsonic.compat.CompatibilityConfig">
+        <!-- Default: all routes to LEGACY (pure pass-through mode) -->
+        <!-- Future: Enable extracted handlers via properties -->
+        <!-- <property name="defaultTarget" value="LEGACY"/> -->
+    </bean>
+    
+    <!-- Compatibility edge layer - routes to legacy or extracted handlers -->
+    <bean id="compatibilityEdge" class="net.sourceforge.subsonic.compat.CompatibilityEdge" init-method="init">
+        <property name="config" ref="compatibilityConfig"/>
+        <property name="legacyController" ref="restController"/>
+        <!-- Extracted handlers: map of endpoint name -> handler bean -->
+        <property name="extractedHandlers">
+            <map>
+                <entry key="getMusicFolders" value-ref="musicFoldersService"/>
+            </map>
+        </property>
+    </bean>
+    
+    <!-- Extracted handler for getMusicFolders endpoint (Strangler Fig Pattern) -->
+    <bean id="musicFoldersService" class="net.sourceforge.subsonic.compat.MusicFoldersService">
+        <property name="securityService" ref="securityService"/>
+        <property name="settingsService" ref="settingsService"/>
     </bean>
     <bean id="dbController" class="net.sourceforge.subsonic.controller.DBController">
         <property name="viewName" value="db"/>
@@ -480,7 +508,7 @@
                 <prop key="/podcast/**">podcastController</prop>
                 <prop key="/wap/download.view">downloadController</prop>
                 <prop key="/wap/**">wapController</prop>
-                <prop key="/rest/**">restController</prop>
+                <prop key="/rest/**">compatibilityEdge</prop>
                 <prop key="/play.m3u">m3uController</prop>
                 <prop key="/stream/**">streamController</prop>
                 <prop key="/hls/**">hlsController</prop>

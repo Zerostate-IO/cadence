@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Golden fixture for REST API getMusicFolders response.
+  
+  Endpoint: /rest/getMusicFolders.view
+  Method: GET/POST
+  Auth: Required (u + p or u + s + t)
+  
+  Returns list of music folders accessible to the authenticated user.
+  Each folder has:
+    - id: Unique numeric identifier (from database)
+    - name: Display name of the folder
+  
+  Sample data represents a typical two-folder configuration:
+    - Music (id=0): Primary music library
+    - Podcasts (id=1): Secondary podcast folder
+  
+  API Version: 1.13.0
+  Schema: subsonic-rest-api.xsd (MusicFolders, MusicFolder complexTypes)
+-->
+<subsonic-response xmlns="http://subsonic.org/restapi" 
+                   status="ok" 
+                   version="1.13.0">
+    <musicFolders>
+        <musicFolder id="0" name="Music"/>
+        <musicFolder id="1" name="Podcasts"/>
+    </musicFolders>
+</subsonic-response>

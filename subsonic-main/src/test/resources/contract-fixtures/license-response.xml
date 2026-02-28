@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Golden fixture for REST API license response.
+  
+  This file represents the expected XML response for a getLicense request.
+  Timestamps will be normalized during comparison.
+  
+  Endpoints tested: /rest/getLicense.view
+  API Version: 1.13.0
+-->
+<subsonic-response xmlns="http://subsonic.org/restapi" 
+                   status="ok" 
+                   version="1.13.0">
+    <license valid="true" 
+             email="test@example.com"
+             licenseExpires="2099-12-31T23:59:59.000Z"/>
+</subsonic-response>

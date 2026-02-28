@@ -1,0 +1,75 @@
+# Compatibility Gate CI Workflow
+# Runs module build, baseline tests, and contract test suites
+# Fails on contract regressions to protect API compatibility
+
+name: Compatibility Gate
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout code
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Step 2: Set up Java 8 for legacy build compatibility
+      # Note: Project requires Java 8-10 due to JAXB dependencies
+      - name: Set up JDK 8
+        uses: actions/setup-java@v4
+        with:
+          java-version: '8'
+          distribution: 'temurin'
+
+      # Step 3: Cache Maven dependencies for faster builds
+      - name: Cache Maven packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            ${{ runner.os }}-maven-
+
+      # Step 4: Run Maven compile (skip tests for now)
+      - name: Build with Maven
+        run: mvn compile -B -DskipTests
+
+      # Step 5: Run baseline tests
+      - name: Run baseline tests
+        run: mvn -q -pl subsonic-main test
+        continue-on-error: true
+        id: baseline-tests
+
+      # Step 6: Run contract tests (must pass for CI success)
+      # Uses pattern *Contract* to match contract test classes
+      - name: Run contract tests
+        run: mvn -q -pl subsonic-main -Dtest="*Contract*" test
+        id: contract-tests
+
+      # Step 7: Upload evidence artifacts on failure
+      - name: Upload test artifacts on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-evidence
+          path: |
+            subsonic-main/target/surefire-reports/
+            subsonic-main/target/test-classes/
+          retention-days: 7
+
+      # Step 8: Fail if contract tests failed
+      - name: Check contract test results
+        if: steps.contract-tests.outcome == 'failure'
+        run: |
+          echo "::error::Contract tests failed - API regression detected"
+          exit 1

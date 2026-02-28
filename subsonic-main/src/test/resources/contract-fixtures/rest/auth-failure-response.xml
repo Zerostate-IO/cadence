@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Golden fixture for REST API authentication failure response.
+  
+  This fixture represents the error response when authentication fails.
+  Triggered by:
+    - Invalid username (user not found)
+    - Invalid password (wrong password)
+    - Invalid token/salt combination
+  
+  Error codes (from RESTController.ErrorCode):
+    0  - GENERIC: A generic error
+    10 - MISSING_PARAMETER: Required parameter is missing
+    20 - PROTOCOL_MISMATCH_CLIENT_TOO_OLD: Client needs upgrade
+    30 - PROTOCOL_MISMATCH_SERVER_TOO_OLD: Server needs upgrade
+    40 - NOT_AUTHENTICATED: Wrong username or password
+    50 - NOT_AUTHORIZED: User lacks permission
+    60 - NOT_LICENSED: Trial period expired
+    70 - NOT_FOUND: Requested data not found
+  
+  This fixture uses error code 40 (NOT_AUTHENTICATED) as the canonical
+  auth failure case.
+  
+  API Version: 1.13.0
+  Schema: subsonic-rest-api.xsd (Response with Error child)
+-->
+<subsonic-response xmlns="http://subsonic.org/restapi" 
+                   status="failed" 
+                   version="1.13.0">
+    <error code="40" 
+           message="Wrong username or password."/>
+</subsonic-response>

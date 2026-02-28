@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Golden fixture for Sonos SOAP getMetadata operation.
+  
+  This fixture represents a typical response from the getMetadata SOAP call
+  for the root container ID. It captures the baseline structure expected by
+  Sonos devices when browsing the Subsonic music library.
+  
+  Canonicalization Rules for Comparison:
+  ======================================
+  1. Timestamps: All timestamp values are replaced with NORMALIZED_TIMESTAMP
+  2. Namespaces: SOAP envelope namespaces preserved; Sonos namespace is fixed
+  3. Element Order: Elements within mediaList may be reordered (sort required)
+  4. Dynamic IDs: Album art URIs contain host:port which varies by deployment
+     - Normalize by replacing host:port pattern with NORMALIZED_HOST
+  5. Whitespace: Collapse multiple whitespace to single space
+  6. Session/Request IDs: Replace with NORMALIZED_ID placeholder
+  
+  WSDL Reference: sonos-1.1.wsdl
+  Operation: getMetadata (lines 553-569)
+  Response Type: getMetadataResponse containing mediaList
+  
+  Route: POST /ws/Sonos
+  SOAPAction: http://www.sonos.com/Services/1.1#getMetadata
+  
+  Note: This fixture represents the 'root' container response.
+  The actual response varies based on the 'id' parameter in the request.
+-->
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+               xmlns:tns="http://www.sonos.com/Services/1.1">
+  <soap:Header>
+    <!-- Credentials header with normalized session ID -->
+    <tns:credentials>
+      <tns:sessionId>NORMALIZED_SESSION_ID</tns:sessionId>
+    </tns:credentials>
+  </soap:Header>
+  <soap:Body>
+    <tns:getMetadataResponse>
+      <tns:getMetadataResult>
+        <!-- MediaList structure per WSDL -->
+        <tns:index>0</tns:index>
+        <tns:count>6</tns:count>
+        <tns:total>6</tns:total>
+        
+        <!-- Shuffle Play item (MediaMetadata, not MediaCollection) -->
+        <tns:mediaMetadata>
+          <tns:id>shuffle</tns:id>
+          <tns:itemType>program</tns:itemType>
+          <tns:displayType>list</tns:displayType>
+          <tns:title>Shuffle Play</tns:title>
+          <tns:mimeType>audio/mpeg</tns:mimeType>
+          <tns:trackMetadata>
+            <tns:duration>0</tns:duration>
+          </tns:trackMetadata>
+        </tns:mediaMetadata>
+        
+        <!-- Browse Library container -->
+        <tns:mediaCollection readOnly="true" userContent="false" renameable="false">
+          <tns:id>library</tns:id>
+          <tns:itemType>collection</tns:itemType>
+          <tns:displayType>list</tns:displayType>
+          <tns:title>Browse Library</tns:title>
+          <tns:canEnumerate>true</tns:canEnumerate>
+        </tns:mediaCollection>
+        
+        <!-- Playlists container -->
+        <tns:mediaCollection readOnly="false" userContent="true" renameable="true">
+          <tns:id>playlists</tns:id>
+          <tns:itemType>favorites</tns:itemType>
+          <tns:displayType>list</tns:displayType>
+          <tns:title>Playlists</tns:title>
+          <tns:canEnumerate>true</tns:canEnumerate>
+          <tns:canPlay>true</tns:canPlay>
+        </tns:mediaCollection>
+        
+        <!-- Starred container -->
+        <tns:mediaCollection readOnly="true" userContent="false" renameable="false">
+          <tns:id>starred</tns:id>
+          <tns:itemType>favorites</tns:itemType>
+          <tns:displayType>list</tns:displayType>
+          <tns:title>Starred</tns:title>
+          <tns:canEnumerate>true</tns:canEnumerate>
+        </tns:mediaCollection>
+        
+        <!-- Album Lists container -->
+        <tns:mediaCollection readOnly="true" userContent="false" renameable="false">
+          <tns:id>albumlists</tns:id>
+          <tns:itemType>collection</tns:itemType>
+          <tns:displayType>list</tns:displayType>
+          <tns:title>Album Lists</tns:title>
+          <tns:canEnumerate>true</tns:canEnumerate>
+        </tns:mediaCollection>
+        
+        <!-- Podcasts container -->
+        <tns:mediaCollection readOnly="true" userContent="false" renameable="false">
+          <tns:id>podcasts</tns:id>
+          <tns:itemType>collection</tns:itemType>
+          <tns:displayType>list</tns:displayType>
+          <tns:title>Podcasts</tns:title>
+          <tns:canEnumerate>true</tns:canEnumerate>
+        </tns:mediaCollection>
+        
+      </tns:getMetadataResult>
+    </tns:getMetadataResponse>
+  </soap:Body>
+</soap:Envelope>
