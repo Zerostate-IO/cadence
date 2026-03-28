@@ -1,2 +1,12 @@
 .idea
 target
+subsonic-go/web/node_modules/
+subsonic-go/web/dist/
+subsonic-go/core-app
+subsonic-go/media-service
+subsonic-go/worker
+subsonic-go/import
+subsonic-main/.classpath
+subsonic-main/.project
+subsonic-main/.settings/
+*.bak
