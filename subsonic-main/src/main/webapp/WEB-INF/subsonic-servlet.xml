@@ -418,15 +418,67 @@
         <property name="extractedHandlers">
             <map>
                 <entry key="getMusicFolders" value-ref="musicFoldersService"/>
+                <entry key="ping" value-ref="pingService"/>
+                <entry key="getLicense" value-ref="licenseService"/>
+                <entry key="getGenres" value-ref="genresService"/>
+                <entry key="getMusicDirectory" value-ref="musicDirectoryService"/>
+                <entry key="getIndexes" value-ref="indexesService"/>
             </map>
         </property>
     </bean>
     
-    <!-- Extracted handler for getMusicFolders endpoint (Strangler Fig Pattern) -->
+    <!-- ============================================================ -->
+    <!-- Extracted REST Endpoint Handlers (Strangler Fig Pattern)     -->
+    <!-- ============================================================ -->
+    
+    <!-- getMusicFolders: Returns list of music folders for authenticated user -->
     <bean id="musicFoldersService" class="net.sourceforge.subsonic.compat.MusicFoldersService">
         <property name="securityService" ref="securityService"/>
         <property name="settingsService" ref="settingsService"/>
     </bean>
+    
+    <!-- ping: Simplest endpoint, returns empty success response (no dependencies) -->
+    <bean id="pingService" class="net.sourceforge.subsonic.compat.PingService"/>
+    
+    <!-- getLicense: Returns license info for the server -->
+    <bean id="licenseService" class="net.sourceforge.subsonic.compat.LicenseService">
+        <property name="settingsService" ref="settingsService"/>
+    </bean>
+    
+    <!-- getGenres: Returns all music genres with album/song counts -->
+    <bean id="genresService" class="net.sourceforge.subsonic.compat.GenresService">
+        <property name="mediaFileDao" ref="mediaFileDao"/>
+    </bean>
+    
+    <!-- getMusicDirectory: Returns contents of a music directory -->
+    <bean id="musicDirectoryService" class="net.sourceforge.subsonic.compat.MusicDirectoryService">
+        <property name="playerService" ref="playerService"/>
+        <property name="securityService" ref="securityService"/>
+        <property name="mediaFileService" ref="mediaFileService"/>
+        <property name="mediaFileDao" ref="mediaFileDao"/>
+        <property name="ratingService" ref="ratingService"/>
+        <property name="settingsService" ref="settingsService"/>
+        <property name="transcodingService" ref="transcodingService"/>
+        <property name="albumDao" ref="albumDao"/>
+        <property name="artistDao" ref="artistDao"/>
+    </bean>
+    
+    <!-- getIndexes: Returns indexed view of music library -->
+    <bean id="indexesService" class="net.sourceforge.subsonic.compat.IndexesService">
+        <property name="securityService" ref="securityService"/>
+        <property name="leftController" ref="leftController"/>
+        <property name="settingsService" ref="settingsService"/>
+        <property name="musicIndexService" ref="musicIndexService"/>
+        <property name="mediaFileDao" ref="mediaFileDao"/>
+        <property name="playerService" ref="playerService"/>
+        <property name="ratingService" ref="ratingService"/>
+        <property name="mediaFileService" ref="mediaFileService"/>
+        <property name="transcodingService" ref="transcodingService"/>
+        <property name="bookmarkDao" ref="bookmarkDao"/>
+        <property name="albumDao" ref="albumDao"/>
+        <property name="artistDao" ref="artistDao"/>
+    </bean>
+    
     <bean id="dbController" class="net.sourceforge.subsonic.controller.DBController">
         <property name="viewName" value="db"/>
         <property name="daoHelper" ref="daoHelper"/>

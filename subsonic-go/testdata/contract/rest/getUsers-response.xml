@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<subsonic-response xmlns="http://subsonic.org/restapi" status="ok" version="1.13.0">
+    <users>
+        <user username="admin" email="admin@example.com" scrobblingEnabled="true" adminRole="true" 
+              settingsRole="true" downloadRole="true" uploadRole="true" playlistRole="true" 
+              coverArtRole="true" commentRole="true" podcastRole="true" streamRole="true" 
+              jukeboxRole="false" shareRole="true" videoConversionRole="false" 
+              folder="0" transcoding="mp3"/>
+        <user username="user1" email="user1@example.com" scrobblingEnabled="true" adminRole="false" 
+              settingsRole="false" downloadRole="true" uploadRole="false" playlistRole="true" 
+              coverArtRole="false" commentRole="true" podcastRole="false" streamRole="true" 
+              jukeboxRole="false" shareRole="false" videoConversionRole="false" 
+              folder="0" transcoding="mp3"/>
+    </users>
+</subsonic-response>

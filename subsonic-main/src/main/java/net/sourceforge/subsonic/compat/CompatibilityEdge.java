@@ -595,4 +595,5 @@ public class CompatibilityEdge extends MultiActionController {
         if (handlers != null) {
             this.extractedHandlers.putAll(handlers);
         }
+    }
 }

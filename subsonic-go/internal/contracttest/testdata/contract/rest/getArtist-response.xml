@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<subsonic-response xmlns="http://subsonic.org/restapi" status="ok" version="1.13.0">
+    <artist id="artist-1" name="ABBA" coverArt="ar-1" albumCount="2">
+        <album id="album-1" name="Arrival" artist="ABBA" artistId="artist-1" coverArt="al-1" songCount="10" duration="2400" created="NORMALIZED_DATETIME" year="1976" genre="Pop"/>
+        <album id="album-2" name="Voulez-Vous" artist="ABBA" artistId="artist-1" coverArt="al-2" songCount="10" duration="2500" created="NORMALIZED_DATETIME" year="1979" genre="Pop"/>
+    </artist>
+</subsonic-response>

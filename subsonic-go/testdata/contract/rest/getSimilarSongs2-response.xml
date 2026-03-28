@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<subsonic-response xmlns="http://subsonic.org/restapi" status="ok" version="1.13.0">
+    <similarSongs2>
+        <song id="200" parent="45" title="Similar Song 1" album="Album 1" artist="Artist 1" 
+               isDir="false" coverArt="45" created="NORMALIZED_DATETIME" duration="180" bitRate="320" 
+               track="1" year="2020" genre="Rock" size="7200000" suffix="mp3" 
+               contentType="audio/mpeg" isVideo="false" path="similar/song1.mp3"/>
+        <song id="201" parent="46" title="Similar Song 2" album="Album 2" artist="Artist 2" 
+               isDir="false" coverArt="46" created="NORMALIZED_DATETIME" duration="210" bitRate="320" 
+               track="1" year="2021" genre="Pop" size="8400000" suffix="mp3" 
+               contentType="audio/mpeg" isVideo="false" path="similar/song2.mp3"/>
+    </similarSongs2>
+</subsonic-response>

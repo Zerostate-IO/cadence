@@ -1,0 +1,64 @@
+{
+  "endpoint": "videoPlayer",
+  "classification": "v1-late-wave",
+  "method": "GET/POST",
+  "path": "/rest/videoPlayer.view",
+  "description": "Embedded video player page",
+  "auth_required": true,
+  "fixture_type": "html",
+  "contract_requirements": {
+    "http_methods": ["GET", "POST"],
+    "auth": {
+      "required": true,
+      "mechanisms": ["u+p", "u+s+t"]
+    },
+    "request_params": {
+      "id": {
+        "required": true,
+        "type": "string",
+        "description": "Video file ID"
+      },
+      "maxBitRate": {
+        "required": false,
+        "type": "integer",
+        "description": "Maximum bitrate"
+      },
+      "size": {
+        "required": false,
+        "type": "string",
+        "description": "Player size (e.g., 640x480)"
+      },
+      "autoPlay": {
+        "required": false,
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "response": {
+      "type": "text/html",
+      "content_type": "text/html; charset=utf-8",
+      "expected_status_codes": [200, 404]
+    },
+    "behaviors": [
+      "Returns HTML page with embedded video player",
+      "Player uses HLS or direct streaming based on capabilities",
+      "Supports autoplay parameter",
+      "Returns 404 for non-existent video"
+    ]
+  },
+  "test_scenarios": [
+    {
+      "name": "basic_player",
+      "description": "Get video player page",
+      "params": {"id": "video-id"},
+      "expected_status": 200,
+      "expected_content_type": "text/html"
+    },
+    {
+      "name": "not_found",
+      "description": "Non-existent video",
+      "params": {"id": "99999999"},
+      "expected_status": 404
+    }
+  ]
+}

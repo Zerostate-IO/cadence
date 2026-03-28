@@ -284,4 +284,3 @@ public class CompatibilityConfig {
         return getTarget(endpoint);
     }
 }
-}

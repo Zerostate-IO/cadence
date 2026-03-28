@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Golden fixture for REST API error response.
+  
+  Endpoint: /rest/*.view
+  Method: GET/POST
+  Auth: Required for most endpoints
+  
+  Description: Missing required parameter error response.
+  This error is returned when a required parameter is not provided.
+  
+  Error code: 10 - Required parameter is missing
+  
+  API Version: 1.13.0
+  Schema: subsonic-rest-api.xsd
+-->
+<subsonic-response xmlns="http://subsonic.org/restapi" 
+                   status="failed" 
+                   version="1.13.0">
+    <error code="10" message="Required parameter is missing."/>
+</subsonic-response>

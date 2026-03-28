@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<subsonic-response xmlns="http://subsonic.org/restapi" status="ok" version="1.13.0">
+    <albumList>
+        <child id="100" parent="1" title="Abbey Road" isDir="true" album="Abbey Road" artist="The Beatles" created="NORMALIZED_DATETIME"/>
+        <child id="101" parent="2" title="The Dark Side of the Moon" isDir="true" album="The Dark Side of the Moon" artist="Pink Floyd" created="NORMALIZED_DATETIME"/>
+        <child id="102" parent="3" title="Led Zeppelin IV" isDir="true" album="Led Zeppelin IV" artist="Led Zeppelin" created="NORMALIZED_DATETIME"/>
+        <child id="103" parent="4" title="Rumours" isDir="true" album="Rumours" artist="Fleetwood Mac" created="NORMALIZED_DATETIME"/>
+        <child id="104" parent="5" title="Hotel California" isDir="true" album="Hotel California" artist="Eagles" created="NORMALIZED_DATETIME"/>
+    </albumList>
+</subsonic-response>

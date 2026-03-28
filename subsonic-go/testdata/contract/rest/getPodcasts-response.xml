@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<subsonic-response xmlns="http://subsonic.org/restapi" status="ok" version="1.13.0">
+    <podcasts>
+        <channel id="podcast1" url="http://example.com/podcast.rss" title="Test Podcast" 
+                 description="A test podcast" coverArt="podcast1" originalImageUrl="http://example.com/podcast.jpg"
+                 status="completed" errorMessage="">
+            <episode id="ep1" title="Episode 1" description="First episode" 
+                     publishDate="NORMALIZED_DATETIME" status="completed" 
+                     streamId="100" duration="1800" size="36000000"/>
+        </channel>
+    </podcasts>
+</subsonic-response>

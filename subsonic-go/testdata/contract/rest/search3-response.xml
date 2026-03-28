@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<subsonic-response xmlns="http://subsonic.org/restapi" status="ok" version="1.13.0">
+    <searchResult3>
+        <artist id="1" name="The Beatles" coverArt="ar-1" albumCount="12"/>
+        <artist id="2" name="Pink Floyd" coverArt="ar-2" albumCount="14"/>
+        <album id="100" name="Abbey Road" artist="The Beatles" artistId="1" coverArt="al-100" songCount="17" duration="2876" created="NORMALIZED_DATETIME" year="1969" genre="Rock"/>
+        <album id="101" name="The Dark Side of the Moon" artist="Pink Floyd" artistId="2" coverArt="al-101" songCount="10" duration="2580" created="NORMALIZED_DATETIME" year="1973" genre="Progressive Rock"/>
+        <song id="1000" parent="100" title="Come Together" isDir="false" album="Abbey Road" artist="The Beatles" track="1" year="1969" genre="Rock" coverArt="1000" size="10485760" contentType="audio/mpeg" suffix="mp3" duration="259" bitRate="320" path="The Beatles/Abbey Road/01 Come Together.mp3" isVideo="false" created="NORMALIZED_DATETIME" albumId="100" artistId="1" type="music"/>
+    </searchResult3>
+</subsonic-response>

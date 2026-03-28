@@ -1,0 +1,67 @@
+{
+  "endpoint": "getCoverArt",
+  "classification": "v1-core",
+  "method": "GET/POST",
+  "path": "/rest/getCoverArt.view",
+  "description": "Cover art images",
+  "auth_required": true,
+  "fixture_type": "binary",
+  "contract_requirements": {
+    "http_methods": ["GET", "POST"],
+    "auth": {
+      "required": true,
+      "mechanisms": ["u+p", "u+s+t"]
+    },
+    "request_params": {
+      "id": {
+        "required": true,
+        "type": "string",
+        "description": "Entity ID (album, artist, song, playlist)"
+      },
+      "size": {
+        "required": false,
+        "type": "integer",
+        "description": "Requested image size in pixels"
+      }
+    },
+    "response": {
+      "type": "binary",
+      "content_type": "image/jpeg | image/png | image/gif",
+      "expected_status_codes": [200, 404]
+    },
+    "behaviors": [
+      "Returns cover art image for albums, artists, songs, or playlists",
+      "Supports size parameter for thumbnail generation",
+      "Returns 404 if no cover art available",
+      "May serve from cache or generate on demand"
+    ]
+  },
+  "test_scenarios": [
+    {
+      "name": "full_size",
+      "description": "Get full-size cover art",
+      "params": {"id": "album-id"},
+      "expected_status": 200,
+      "expected_content_type_pattern": "image/.*"
+    },
+    {
+      "name": "thumbnail",
+      "description": "Get thumbnail",
+      "params": {"id": "album-id", "size": "200"},
+      "expected_status": 200,
+      "expected_content_type_pattern": "image/.*"
+    },
+    {
+      "name": "not_found",
+      "description": "Non-existent cover art",
+      "params": {"id": "99999999"},
+      "expected_status": 404
+    },
+    {
+      "name": "missing_id",
+      "description": "Missing ID parameter",
+      "params": {},
+      "expected_status": 400
+    }
+  ]
+}

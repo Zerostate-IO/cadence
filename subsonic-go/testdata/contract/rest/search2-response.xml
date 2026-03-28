@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<subsonic-response xmlns="http://subsonic.org/restapi" status="ok" version="1.13.0">
+    <searchResult2>
+        <artist id="1" name="The Beatles"/>
+        <artist id="2" name="Pink Floyd"/>
+        <child id="100" parent="10" title="Abbey Road" isDir="true" album="Abbey Road" artist="The Beatles"/>
+        <child id="101" parent="11" title="The Dark Side of the Moon" isDir="true" album="The Dark Side of the Moon" artist="Pink Floyd"/>
+        <child id="1000" parent="100" title="Come Together" isDir="false" album="Abbey Road" artist="The Beatles" track="1" year="1969" genre="Rock" duration="259" bitRate="320"/>
+        <child id="1001" parent="101" title="Speak to Me" isDir="false" album="The Dark Side of the Moon" artist="Pink Floyd" track="1" year="1973" genre="Progressive Rock" duration="90" bitRate="320"/>
+    </searchResult2>
+</subsonic-response>

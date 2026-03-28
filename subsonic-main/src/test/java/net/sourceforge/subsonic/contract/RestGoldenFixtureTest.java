@@ -167,7 +167,10 @@ public class RestGoldenFixtureTest extends ContractTestCase {
             "ping-response.xml",
             "getMusicFolders-response.xml",
             "getIndexes-response.xml",
-            "auth-failure-response.xml"
+            "auth-failure-response.xml",
+            "getLicense-response.xml",
+            "getGenres-response.xml",
+            "getMusicDirectory-response.xml"
         };
         
         for (String fixtureName : fixtures) {
@@ -180,6 +183,83 @@ public class RestGoldenFixtureTest extends ContractTestCase {
             assertTrue(fixtureName + " should contain subsonic-response root element",
                 fixture.contains("subsonic-response"));
         }
+    }
+
+    // Milestone 2: Additional Read-Only Endpoint Fixtures
+    
+    /**
+     * Test that getLicense response fixture can be loaded and has correct structure.
+     */
+    public void testGetLicenseResponseFixture() throws Exception {
+        String fixture = loadRestFixture("getLicense-response.xml");
+        
+        assertNotNull("getLicense fixture should not be null", fixture);
+        assertFalse("getLicense fixture should not be empty", fixture.isEmpty());
+        
+        assertTrue("Response should have status='ok'", 
+            fixture.contains("status=\"ok\""));
+        assertTrue("Response should have correct version", 
+            fixture.contains("version=\"" + EXPECTED_VERSION + "\""));
+        assertTrue("Response should contain license element",
+            fixture.contains("<license"));
+        
+        assertTrue("License should have email attribute",
+            fixture.contains("email="));
+        assertTrue("License should have valid attribute",
+            fixture.contains("valid="));
+        assertTrue("License should have licenseExpires attribute",
+            fixture.contains("licenseExpires="));
+        assertTrue("License should have trialExpires attribute",
+            fixture.contains("trialExpires="));
+    }
+    
+    /**
+     * Test that getGenres response fixture can be loaded and has correct structure.
+     */
+    public void testGetGenresResponseFixture() throws Exception {
+        String fixture = loadRestFixture("getGenres-response.xml");
+        
+        assertNotNull("getGenres fixture should not be null", fixture);
+        assertFalse("getGenres fixture should not be empty", fixture.isEmpty());
+        
+        assertTrue("Response should have status='ok'", 
+            fixture.contains("status=\"ok\""));
+        assertTrue("Response should have correct version", 
+            fixture.contains("version=\"" + EXPECTED_VERSION + "\""));
+        assertTrue("Response should contain genres element",
+            fixture.contains("<genres>"));
+        assertTrue("Response should contain genre elements",
+            fixture.contains("<genre"));
+        
+        assertTrue("Genre should have albumCount attribute",
+            fixture.contains("albumCount="));
+        assertTrue("Genre should have songCount attribute",
+            fixture.contains("songCount="));
+    }
+    
+    /**
+     * Test that getMusicDirectory response fixture can be loaded and has correct structure.
+     */
+    public void testGetMusicDirectoryResponseFixture() throws Exception {
+        String fixture = loadRestFixture("getMusicDirectory-response.xml");
+        
+        assertNotNull("getMusicDirectory fixture should not be null", fixture);
+        assertFalse("getMusicDirectory fixture should not be empty", fixture.isEmpty());
+        
+        assertTrue("Response should have status='ok'", 
+            fixture.contains("status=\"ok\""));
+        assertTrue("Response should have correct version", 
+            fixture.contains("version=\"" + EXPECTED_VERSION + "\""));
+        assertTrue("Response should contain directory element",
+            fixture.contains("<directory"));
+        
+        assertTrue("Directory should have id attribute",
+            fixture.contains("id=\""));
+        assertTrue("Directory should have name attribute",
+            fixture.contains("name=\""));
+        
+        assertTrue("Response should contain child elements",
+            fixture.contains("<child"));
     }
 
     /**

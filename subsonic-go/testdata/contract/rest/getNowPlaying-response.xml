@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<subsonic-response xmlns="http://subsonic.org/restapi" status="ok" version="1.13.0">
+    <nowPlaying>
+        <entry id="1000" parent="100" title="Come Together" isDir="false" album="Abbey Road" artist="The Beatles" track="1" year="1969" genre="Rock" duration="259" bitRate="320" username="admin" minutesAgo="2" playerId="1" playerName="Web Player"/>
+        <entry id="1001" parent="101" title="Speak to Me" isDir="false" album="The Dark Side of the Moon" artist="Pink Floyd" track="1" year="1973" genre="Progressive Rock" duration="90" bitRate="320" username="user1" minutesAgo="5" playerId="2" playerName="Mobile App"/>
+    </nowPlaying>
+</subsonic-response>

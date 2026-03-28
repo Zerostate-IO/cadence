@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<subsonic-response xmlns="http://subsonic.org/restapi" status="ok" version="1.13.0">
+    <videos>
+        <video id="2000" parent="200" title="Concert Video" isDir="false" album="Live Concerts" artist="Various Artists" contentType="video/mp4" suffix="mp4" duration="3600" bitRate="4000" path="Videos/Concert Video.mp4" isVideo="true" created="NORMALIZED_DATETIME" type="video"/>
+        <video id="2001" parent="201" title="Music Documentary" isDir="false" album="Documentaries" artist="Various Artists" contentType="video/mp4" suffix="mp4" duration="5400" bitRate="3500" path="Videos/Music Documentary.mp4" isVideo="true" created="NORMALIZED_DATETIME" type="video"/>
+    </videos>
+</subsonic-response>

@@ -1,0 +1,77 @@
+# Task 2 Verification: Feature Scope and Parity Matrix
+
+## Execution: 2026-03-26
+
+### Check 1: Endpoint Matrix Coverage
+
+RESTController endpoint count: 67 public methods
+Feature-matrix.md endpoint count: 69 endpoints (includes StreamController behaviors)
+
+All RESTController endpoints classified:
+- System/License: 2
+- Library Browsing: 9
+- Search: 3
+- Album Lists: 4
+- Now Playing/Scrobbling: 2
+- Streaming/Download: 5
+- Playlists: 5
+- Play Queue: 2
+- Starred/Rating: 5
+- Bookmarks: 3
+- Shares: 4
+- User Management: 6
+- Podcasts: 7
+- Internet Radio: 1
+- Chat: 2
+- Lyrics: 1
+- Last.fm Integration: 5
+- Video Player: 1
+- Jukebox: 1 (future)
+
+Total: 68 REST endpoints + HLS/stream from StreamController
+
+### Check 2: DLNA/Sonos in Dropped Section Only
+
+$ grep -c "DLNA\|UPnP\|Sonos\|sonos\|dlna\|upnp" subsonic-go/docs/parity/feature-matrix.md
+25
+
+All 25 occurrences are in Section 20 (Dropped Surfaces).
+
+$ grep -c "dlnaSettings\|sonosSettings" subsonic-go/docs/parity/ui-matrix.md
+3
+
+All 3 occurrences are marked as `dropped`.
+
+### Check 3: JSP Count
+
+$ find subsonic-main/src/main/webapp/WEB-INF/jsp -name "*.jsp" | wc -l
+74
+
+ui-matrix.md classifies all 74 JSP files.
+
+### Check 4: Classification Distribution
+
+API Endpoints:
+- v1-core: 47 (68%)
+- v1-late-wave: 16 (23%)
+- future: 1 (1%)
+- dropped: 5 families (8%)
+
+UI Surfaces:
+- rebuilt: 54 (73%)
+- deferred: 4 (5%)
+- dropped: 16 (22%)
+
+### Files Created
+
+- subsonic-go/docs/parity/feature-matrix.md (312 lines)
+- subsonic-go/docs/parity/ui-matrix.md (298 lines)
+
+### Files Modified
+
+- .sisyphus/notepads/go-modernization-roadmap/learnings.md (appended)
+- .sisyphus/notepads/go-modernization-roadmap/decisions.md (appended)
+
+## Result: PASS
+
+All verification criteria satisfied.

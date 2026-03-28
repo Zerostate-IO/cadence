@@ -1,0 +1,58 @@
+# Dockerfile for worker
+#
+# The background job processor for scanning and scheduled tasks.
+# No HTTP endpoints; communicates via PostgreSQL.
+
+# ================================
+# Build stage
+# ================================
+FROM golang:1.22-alpine AS builder
+
+# Install build dependencies
+RUN apk add --no-cache git ca-certificates tzdata
+
+WORKDIR /build
+
+# Copy go.mod first for better layer caching
+COPY go.mod go.sum* ./
+RUN go mod download || go mod tidy
+
+# Copy source code
+COPY . .
+
+# Build the binary
+RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o /worker ./cmd/worker
+
+# ================================
+# Runtime stage
+# ================================
+FROM alpine:3.19
+
+# Install runtime dependencies
+RUN apk add --no-cache ca-certificates tzdata wget
+
+# Create non-root user for security
+RUN addgroup -g 1000 subsonic && \
+    adduser -u 1000 -G subsonic -s /bin/sh -D subsonic
+
+WORKDIR /app
+
+# Copy binary from builder
+COPY --from=builder /worker /app/worker
+
+# Create directories for config and cache
+RUN mkdir -p /config /var/cache/subsonic && \
+    chown -R subsonic:subsonic /app /config /var/cache/subsonic
+
+# Switch to non-root user
+USER subsonic
+
+# Worker exposes an internal health port for container health checks
+EXPOSE 8082
+
+# Health check - worker exposes a minimal HTTP health endpoint
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+    CMD wget -q --spider http://localhost:8082/health || exit 1
+
+# Set entrypoint
+ENTRYPOINT ["/app/worker"]

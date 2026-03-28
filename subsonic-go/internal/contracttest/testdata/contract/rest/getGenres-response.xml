@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Golden fixture for REST API getGenres response.
+  
+  Endpoint: /rest/getGenres.view
+  Method: GET/POST
+  Auth: Required
+  
+  Returns all music genres in the library with album and song counts.
+  
+  API Version: 1.13.0
+  Schema: subsonic-rest-api.xsd
+-->
+<subsonic-response xmlns="http://subsonic.org/restapi" 
+                   status="ok" 
+                   version="1.13.0">
+  <genres>
+    <genre albumCount="42" songCount="500">Rock</genre>
+    <genre albumCount="15" songCount="180">Jazz</genre>
+    <genre albumCount="28" songCount="350">Electronic</genre>
+  </genres>
+</subsonic-response>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<subsonic-response xmlns="http://subsonic.org/restapi" status="ok" version="1.13.0">
+    <songs>
+        <song id="1000" parent="100" title="Come Together" isDir="false" album="Abbey Road" artist="The Beatles" track="1" year="1969" genre="Rock" coverArt="1000" size="10485760" contentType="audio/mpeg" suffix="mp3" duration="259" bitRate="320" path="The Beatles/Abbey Road/01 Come Together.mp3" isVideo="false" created="NORMALIZED_DATETIME" albumId="100" artistId="1" type="music"/>
+        <song id="1001" parent="101" title="Speak to Me" isDir="false" album="The Dark Side of the Moon" artist="Pink Floyd" track="1" year="1973" genre="Progressive Rock" coverArt="1001" size="8388608" contentType="audio/mpeg" suffix="mp3" duration="90" bitRate="320" path="Pink Floyd/The Dark Side of the Moon/01 Speak to Me.mp3" isVideo="false" created="NORMALIZED_DATETIME" albumId="101" artistId="2" type="music"/>
+        <song id="1002" parent="102" title="Black Dog" isDir="false" album="Led Zeppelin IV" artist="Led Zeppelin" track="1" year="1971" genre="Hard Rock" coverArt="1002" size="12582912" contentType="audio/mpeg" suffix="mp3" duration="296" bitRate="320" path="Led Zeppelin/Led Zeppelin IV/01 Black Dog.mp3" isVideo="false" created="NORMALIZED_DATETIME" albumId="102" artistId="3" type="music"/>
+    </songs>
+</subsonic-response>

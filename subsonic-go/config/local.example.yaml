@@ -1,0 +1,58 @@
+# Local/NAS Development Configuration
+#
+# Copy this file to config/local.yaml and customize for your environment.
+# Environment variables override YAML settings.
+#
+# Usage:
+#   cp config/local.example.yaml config/local.yaml
+#   docker compose up -d
+
+database:
+  host: postgres
+  port: 5432
+  name: subsonic
+  user: subsonic
+  password: ${DB_PASSWORD}
+
+storage:
+  # Storage provider: local, nas, or s3
+  provider: local
+  
+  # Media library paths (comma-separated in env: MEDIA_PATHS)
+  # For local development, these should match your docker-compose volume mounts
+  media_paths:
+    - /music
+  
+  # Cache directory for transcoded files, cover art, etc.
+  cache_path: /var/cache/subsonic
+
+core_app:
+  listen_addr: ":8080"
+  
+  # URL for internal communication with media-service
+  media_service_url: http://media-service:8081
+  
+  # Session secret for web UI authentication (change in production!)
+  session_secret: ${SESSION_SECRET}
+  
+  # Path to built frontend assets (optional, for production)
+  # frontend_dist_path: /app/frontend/dist
+
+media_service:
+  listen_addr: ":8081"
+  
+  # Directory for transcoded media files
+  transcode_dir: /var/cache/subsonic/transcode
+
+worker:
+  # Internal health endpoint (not exposed externally)
+  listen_addr: ":8082"
+  
+  # How often to scan for media changes
+  scan_interval: 5m
+  
+  # Number of concurrent scan workers
+  concurrent_scans: 2
+  
+  # Perform full scan on startup (set to false for faster restarts)
+  full_scan_on_start: true

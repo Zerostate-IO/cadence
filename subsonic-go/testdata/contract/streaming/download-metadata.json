@@ -1,0 +1,58 @@
+{
+  "endpoint": "download",
+  "classification": "v1-core",
+  "method": "GET/POST",
+  "path": "/rest/download.view",
+  "description": "File download (no transcoding)",
+  "auth_required": true,
+  "fixture_type": "behavior",
+  "contract_requirements": {
+    "http_methods": ["GET", "POST"],
+    "auth": {
+      "required": true,
+      "mechanisms": ["u+p", "u+s+t"]
+    },
+    "request_params": {
+      "id": {
+        "required": true,
+        "type": "string",
+        "description": "Media file ID"
+      }
+    },
+    "response": {
+      "type": "binary",
+      "content_type": "original file content-type",
+      "supports_range_requests": true,
+      "content_disposition": "attachment; filename=\"...\"",
+      "expected_status_codes": [200, 206, 404, 403]
+    },
+    "behaviors": [
+      "Returns original file without transcoding",
+      "Sets Content-Disposition header for download",
+      "HTTP Range request support",
+      "Preserves original file format and quality"
+    ]
+  },
+  "test_scenarios": [
+    {
+      "name": "basic_download",
+      "description": "Download entire file",
+      "params": {"id": "1"},
+      "expected_status": 200,
+      "expected_headers": ["Content-Disposition"]
+    },
+    {
+      "name": "range_request",
+      "description": "Partial download",
+      "params": {"id": "1"},
+      "headers": {"Range": "bytes=0-1023"},
+      "expected_status": 206
+    },
+    {
+      "name": "not_found",
+      "description": "Non-existent media ID",
+      "params": {"id": "99999999"},
+      "expected_status": 404
+    }
+  ]
+}

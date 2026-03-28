@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<subsonic-response xmlns="http://subsonic.org/restapi" status="ok" version="1.13.0">
+    <artistInfo>
+        <biography>This is a test artist biography.</biography>
+        <musicBrainzId>artist-mbid-123</musicBrainzId>
+        <lastFmUrl>http://last.fm/artist/Test</lastFmUrl>
+        <smallImageUrl>http://example.com/artist-small.jpg</smallImageUrl>
+        <mediumImageUrl>http://example.com/artist-medium.jpg</mediumImageUrl>
+        <largeImageUrl>http://example.com/artist-large.jpg</largeImageUrl>
+    </artistInfo>
+</subsonic-response>

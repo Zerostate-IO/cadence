@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<subsonic-response xmlns="http://subsonic.org/restapi" status="ok" version="1.13.0">
+    <albumList2>
+        <album id="100" name="Abbey Road" artist="The Beatles" artistId="1" coverArt="al-100" songCount="17" duration="2876" created="NORMALIZED_DATETIME" year="1969" genre="Rock"/>
+        <album id="101" name="The Dark Side of the Moon" artist="Pink Floyd" artistId="2" coverArt="al-101" songCount="10" duration="2580" created="NORMALIZED_DATETIME" year="1973" genre="Progressive Rock"/>
+        <album id="102" name="Led Zeppelin IV" artist="Led Zeppelin" artistId="3" coverArt="al-102" songCount="8" duration="2756" created="NORMALIZED_DATETIME" year="1971" genre="Hard Rock"/>
+        <album id="103" name="Rumours" artist="Fleetwood Mac" artistId="4" coverArt="al-103" songCount="11" duration="2386" created="NORMALIZED_DATETIME" year="1977" genre="Rock"/>
+        <album id="104" name="Hotel California" artist="Eagles" artistId="5" coverArt="al-104" songCount="8" duration="2563" created="NORMALIZED_DATETIME" year="1976" genre="Rock"/>
+    </albumList2>
+</subsonic-response>

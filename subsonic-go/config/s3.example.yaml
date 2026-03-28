@@ -1,0 +1,70 @@
+# S3-Compatible Storage Configuration
+#
+# Use this template when storing media on S3-compatible object storage
+# (AWS S3, MinIO, DigitalOcean Spaces, Backblaze B2, etc.)
+#
+# Copy to config/s3.yaml and set the required environment variables:
+#   - AWS_ACCESS_KEY_ID
+#   - AWS_SECRET_ACCESS_KEY
+#   - DB_PASSWORD
+#   - SESSION_SECRET (optional, has default for dev)
+#
+# Usage:
+#   cp config/s3.example.yaml config/s3.yaml
+#   export AWS_ACCESS_KEY_ID=your-access-key
+#   export AWS_SECRET_ACCESS_KEY=your-secret-key
+#   docker compose up -d
+
+database:
+  host: postgres
+  port: 5432
+  name: subsonic
+  user: subsonic
+  password: ${DB_PASSWORD}
+
+storage:
+  # Use S3-compatible object storage
+  provider: s3
+  
+  # Cache directory for local caching of transcoded files
+  cache_path: /var/cache/subsonic
+  
+  # S3-compatible storage configuration
+  s3:
+    # S3 endpoint URL
+    # AWS S3: https://s3.amazonaws.com
+    # MinIO: http://minio:9000
+    # DigitalOcean Spaces: https://nyc3.digitaloceanspaces.com
+    # Backblaze B2: https://s3.us-west-000.backblazeb2.com
+    endpoint: ${S3_ENDPOINT}
+    
+    # Bucket name containing media files
+    bucket: ${S3_BUCKET}
+    
+    # AWS region (required for AWS S3, may be ignored by other providers)
+    region: ${S3_REGION}
+    
+    # Credentials (use environment variables, never hardcode!)
+    access_key_id: ${AWS_ACCESS_KEY_ID}
+    secret_access_key: ${AWS_SECRET_ACCESS_KEY}
+    
+    # Use path-style addressing (required for MinIO and some other providers)
+    # AWS S3: false
+    # MinIO: true
+    # DigitalOcean Spaces: false
+    use_path_style: false
+
+core_app:
+  listen_addr: ":8080"
+  media_service_url: http://media-service:8081
+  session_secret: ${SESSION_SECRET}
+
+media_service:
+  listen_addr: ":8081"
+  transcode_dir: /var/cache/subsonic/transcode
+
+worker:
+  listen_addr: ":8082"
+  scan_interval: 5m
+  concurrent_scans: 2
+  full_scan_on_start: true

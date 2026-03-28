@@ -1,9 +1,127 @@
 {
-  "active_plan": "/Users/legend/projects/subsonic/.sisyphus/plans/subsonic-modernization-discovery-roadmap.md",
-  "started_at": "2026-02-28T21:47:43.660Z",
+  "active_plan": "/Users/legend/projects/subsonic/.sisyphus/plans/go-modernization-roadmap.md",
+  "started_at": "2026-03-26T22:56:16.843Z",
   "session_ids": [
-    "ses_359daa143ffezju9F2yMYLdm8j"
+    "ses_2d43d6238ffeTGMXsZAcFQjeWb",
+    "ses_2d3a11deeffeMimDCC96kne054",
+    "ses_2d399942fffeF0AxJktXsvDzCL",
+    "ses_2d37f0d12ffe6q1rP2KL2F38Hi",
+    "ses_2d370ee6dffeEbS1tVHgpL885T",
+    "ses_2d3536a1effekafgC26iis2JI3",
+    "ses_2d339923affekjQBYNWxQpHyxE",
+    "ses_2d3399165ffeekMCi4gJJvumoh",
+    "ses_2d2dcde41ffeXJTP4jNmEIvMxN",
+    "ses_2d2d7d2caffeXH1qr00yJqmVtQ",
+    "ses_2d2c809ceffepb3S0vGuyW7vbZ",
+    "ses_2d29c7b64ffefCvW7lgo2hyKM2",
+    "ses_2d26f5a9bffe7WXSsmPp593hy1",
+    "ses_2cfc6b52fffeDi5yjqSOjWyLFF",
+    "ses_2cfb27b18ffewTF49LyNhm0TNc",
+    "ses_2cf383156ffezUKQKw6krrine6",
+    "ses_2cf23f376ffeqJHAqhHXGQefhC",
+    "ses_2cf040c02ffeRaOoJoojFj7trC"
   ],
-  "plan_name": "subsonic-modernization-discovery-roadmap",
-  "agent": "atlas"
+  "plan_name": "go-modernization-roadmap",
+  "agent": "atlas",
+  "task_sessions": {
+    "todo:1": {
+      "task_key": "todo:1",
+      "task_label": "1",
+      "task_title": "Freeze Java as Reference Baseline",
+      "session_id": "ses_2d3a11deeffeMimDCC96kne054",
+      "agent": "Sisyphus-Junior",
+      "category": "deep",
+      "updated_at": "2026-03-26T23:04:02.301Z"
+    },
+    "todo:2": {
+      "task_key": "todo:2",
+      "task_label": "2",
+      "task_title": "Produce Feature Scope and Parity Matrix",
+      "session_id": "ses_2d399942fffeF0AxJktXsvDzCL",
+      "agent": "Sisyphus-Junior",
+      "category": "writing",
+      "updated_at": "2026-03-26T23:14:29.703Z"
+    },
+    "todo:3": {
+      "task_key": "todo:3",
+      "task_label": "3",
+      "task_title": "Scaffold Go Workspace and Service Boundaries",
+      "session_id": "ses_2d37f0d12ffe6q1rP2KL2F38Hi",
+      "agent": "Sisyphus-Junior",
+      "category": "unspecified-high",
+      "updated_at": "2026-03-26T23:48:55.997Z"
+    },
+    "todo:4": {
+      "task_key": "todo:4",
+      "task_label": "4",
+      "task_title": "Create Container and Runtime Topology",
+      "session_id": "ses_2d370ee6dffeEbS1tVHgpL885T",
+      "agent": "Sisyphus-Junior",
+      "category": "unspecified-high",
+      "updated_at": "2026-03-27T00:15:42.307Z"
+    },
+    "todo:5": {
+      "task_key": "todo:5",
+      "task_label": "5",
+      "task_title": "Design PostgreSQL Schema and Migration Framework",
+      "session_id": "ses_2d2c809ceffepb3S0vGuyW7vbZ",
+      "agent": "Sisyphus-Junior",
+      "category": "quick",
+      "updated_at": "2026-03-27T02:58:03.253Z"
+    },
+    "todo:6": {
+      "task_key": "todo:6",
+      "task_label": "6",
+      "task_title": "Build Fresh-Server Bootstrap and Import Tooling",
+      "session_id": "ses_2d339923affekjQBYNWxQpHyxE",
+      "agent": "Sisyphus-Junior",
+      "category": "unspecified-high",
+      "updated_at": "2026-03-27T01:00:56.864Z"
+    },
+    "todo:8": {
+      "task_key": "todo:8",
+      "task_label": "8",
+      "task_title": "Implement Auth, Version, Error, and ID Compatibility Core",
+      "session_id": "ses_2d26f5a9bffe7WXSsmPp593hy1",
+      "agent": "Sisyphus-Junior",
+      "category": "unspecified-high",
+      "updated_at": "2026-03-27T04:41:25.944Z"
+    },
+    "todo:9": {
+      "task_key": "todo:9",
+      "task_label": "9",
+      "task_title": "Implement Core Browse/System/Search API Domains",
+      "session_id": "ses_2cfb27b18ffewTF49LyNhm0TNc",
+      "agent": "Sisyphus-Junior",
+      "category": "unspecified-high",
+      "updated_at": "2026-03-27T17:33:05.892Z"
+    },
+    "todo:11": {
+      "task_key": "todo:11",
+      "task_label": "11",
+      "task_title": "Implement Worker for Scanning, Indexing, and Scheduled Jobs",
+      "session_id": "ses_2cf383156ffezUKQKw6krrine6",
+      "agent": "Sisyphus-Junior",
+      "category": "unspecified-high",
+      "updated_at": "2026-03-27T19:41:10.421Z"
+    },
+    "todo:12": {
+      "task_key": "todo:12",
+      "task_label": "12",
+      "task_title": "Implement Media-Service for Streaming, Download, Cover Art, and Range Requests",
+      "session_id": "ses_2cf23f376ffeqJHAqhHXGQefhC",
+      "agent": "Sisyphus-Junior",
+      "category": "unspecified-high",
+      "updated_at": "2026-03-27T20:07:22.642Z"
+    },
+    "todo:13": {
+      "task_key": "todo:13",
+      "task_label": "13",
+      "task_title": "Implement Transcoding, HLS, and Video Parity",
+      "session_id": "ses_2cf040c02ffeRaOoJoojFj7trC",
+      "agent": "Sisyphus-Junior",
+      "category": "deep",
+      "updated_at": "2026-03-27T20:46:30.954Z"
+    }
+  }
 }

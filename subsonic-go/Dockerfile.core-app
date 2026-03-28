@@ -1,0 +1,58 @@
+# Dockerfile for core-app
+#
+# The primary Subsonic API and web UI server.
+# Builds a minimal production image using multi-stage build.
+
+# ================================
+# Build stage
+# ================================
+FROM golang:1.22-alpine AS builder
+
+# Install build dependencies
+RUN apk add --no-cache git ca-certificates tzdata
+
+WORKDIR /build
+
+# Copy go.mod first for better layer caching
+COPY go.mod go.sum* ./
+RUN go mod download || go mod tidy
+
+# Copy source code
+COPY . .
+
+# Build the binary
+RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o /core-app ./cmd/core-app
+
+# ================================
+# Runtime stage
+# ================================
+FROM alpine:3.19
+
+# Install runtime dependencies
+RUN apk add --no-cache ca-certificates tzdata wget
+
+# Create non-root user for security
+RUN addgroup -g 1000 subsonic && \
+    adduser -u 1000 -G subsonic -s /bin/sh -D subsonic
+
+WORKDIR /app
+
+# Copy binary from builder
+COPY --from=builder /core-app /app/core-app
+
+# Create directories for config and cache
+RUN mkdir -p /config /var/cache/subsonic && \
+    chown -R subsonic:subsonic /app /config /var/cache/subsonic
+
+# Switch to non-root user
+USER subsonic
+
+# Expose the API/UI port
+EXPOSE 8080
+
+# Health check
+HEALTHCHECK --interval=10s --timeout=5s --start-period=10s --retries=3 \
+    CMD wget -q --spider http://localhost:8080/health || exit 1
+
+# Set entrypoint
+ENTRYPOINT ["/app/core-app"]

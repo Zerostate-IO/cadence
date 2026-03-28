@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<subsonic-response xmlns="http://subsonic.org/restapi" status="ok" version="1.13.0">
+    <shares>
+        <share id="share123" url="http://example.com/share/abc123" description="New Share" 
+               username="admin" created="NORMALIZED_DATETIME" expires="NORMALIZED_DATETIME" 
+               visitCount="0">
+            <entry id="45" title="Shared Directory" isDir="true"/>
+        </share>
+    </shares>
+</subsonic-response>

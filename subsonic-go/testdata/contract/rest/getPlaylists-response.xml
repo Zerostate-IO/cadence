@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<subsonic-response xmlns="http://subsonic.org/restapi" status="ok" version="1.13.0">
+    <playlists>
+        <playlist id="pl-1" name="Favorites" owner="admin" public="true" songCount="25" duration="5400" created="NORMALIZED_DATETIME" changed="NORMALIZED_DATETIME"/>
+        <playlist id="pl-2" name="Workout Mix" owner="admin" public="false" songCount="50" duration="10800" created="NORMALIZED_DATETIME" changed="NORMALIZED_DATETIME"/>
+        <playlist id="pl-3" name="Road Trip" owner="user1" public="true" songCount="100" duration="21600" created="NORMALIZED_DATETIME" changed="NORMALIZED_DATETIME"/>
+    </playlists>
+</subsonic-response>

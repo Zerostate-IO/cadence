@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<subsonic-response xmlns="http://subsonic.org/restapi" status="ok" version="1.13.0">
+    <starred2>
+        <artist id="1" name="Starred Artist" artistImageUrl="/artist/1/image" starred="NORMALIZED_DATETIME"/>
+        <album id="2" name="Starred Album" artist="Starred Artist" artistId="1" 
+               coverArt="2" songCount="10" duration="1800" created="NORMALIZED_DATETIME" 
+               starred="NORMALIZED_DATETIME" year="2020"/>
+        <song id="3" parent="2" title="Starred Song" album="Starred Album" albumId="2" 
+              artist="Starred Artist" artistId="1" isDir="false" coverArt="2" 
+              starred="NORMALIZED_DATETIME" duration="180" bitRate="320" 
+              track="1" year="2020" genre="Rock" size="7200000" suffix="mp3" 
+              contentType="audio/mpeg" isVideo="false" path="starred/song.mp3"/>
+    </starred2>
+</subsonic-response>

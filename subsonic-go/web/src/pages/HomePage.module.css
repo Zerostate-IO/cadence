@@ -1,0 +1,59 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+  min-height: 100%;
+}
+
+.hero {
+  text-align: center;
+  max-width: 600px;
+}
+
+.title {
+  font-size: var(--text-4xl);
+  font-weight: var(--font-bold);
+  color: var(--text-primary);
+  margin: 0 0 var(--space-4);
+}
+
+.subtitle {
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
+  margin: 0 0 var(--space-8);
+}
+
+.quickActions {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.searchLink,
+.browseLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+  background: var(--surface-overlay);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-default),
+              border-color var(--duration-fast) var(--ease-default);
+}
+
+.searchLink:hover,
+.browseLink:hover {
+  background: var(--surface-raised);
+  border-color: var(--color-primary-500);
+}
+
+.searchIcon,
+.browseIcon {
+  width: 24px;
+  height: 24px;
+  color: var(--color-primary-400);
+}

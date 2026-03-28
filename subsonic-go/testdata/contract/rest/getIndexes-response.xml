@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Golden fixture for REST API getIndexes response.
+  
+  Endpoint: /rest/getIndexes.view
+  Method: GET/POST
+  Auth: Required (u + p or u + s + t)
+  
+  Optional params:
+    - musicFolderId: Filter to specific folder
+    - ifModifiedSince: Only return if changed since epoch millis
+  
+  Returns indexed structure of artists/albums for browsing:
+    - lastModified: Epoch millis when index last changed (normalized)
+    - ignoredArticles: Articles to ignore when sorting (e.g., "The", "A")
+    - shortcut: Pinned/favorite artists (optional)
+    - index: Grouped artists by first letter
+    - child: Root-level songs (not in albums)
+  
+  Sample data represents typical index with:
+    - Two index groups (A, B) with sample artists
+    - Each artist has id, name, and optional starred date
+  
+  API Version: 1.13.0
+  Schema: subsonic-rest-api.xsd (Indexes, Index, Artist complexTypes)
+-->
+<subsonic-response xmlns="http://subsonic.org/restapi" 
+                   status="ok" 
+                   version="1.13.0">
+    <indexes lastModified="NORMALIZED_TIMESTAMP" 
+             ignoredArticles="The El La Los Las Le Les">
+        <index name="A">
+            <artist id="1" name="ABBA"/>
+            <artist id="2" name="AC/DC"/>
+            <artist id="3" name="Adele"/>
+        </index>
+        <index name="B">
+            <artist id="10" name="The Beatles"/>
+            <artist id="11" name="Beyonce"/>
+        </index>
+    </indexes>
+</subsonic-response>

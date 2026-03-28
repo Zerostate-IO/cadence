@@ -1,0 +1,54 @@
+{
+  "endpoint": "getAvatar",
+  "classification": "v1-core",
+  "method": "GET/POST",
+  "path": "/rest/getAvatar.view",
+  "description": "User avatar images",
+  "auth_required": true,
+  "fixture_type": "binary",
+  "contract_requirements": {
+    "http_methods": ["GET", "POST"],
+    "auth": {
+      "required": true,
+      "mechanisms": ["u+p", "u+s+t"]
+    },
+    "request_params": {
+      "username": {
+        "required": true,
+        "type": "string",
+        "description": "Username to get avatar for"
+      }
+    },
+    "response": {
+      "type": "binary",
+      "content_type": "image/jpeg | image/png | image/gif",
+      "expected_status_codes": [200, 404]
+    },
+    "behaviors": [
+      "Returns user profile image (avatar)",
+      "Returns 404 if user has no avatar or user not found",
+      "May return default avatar if configured"
+    ]
+  },
+  "test_scenarios": [
+    {
+      "name": "existing_avatar",
+      "description": "Get avatar for user with image",
+      "params": {"username": "admin"},
+      "expected_status": 200,
+      "expected_content_type_pattern": "image/.*"
+    },
+    {
+      "name": "no_avatar",
+      "description": "Get avatar for user without image",
+      "params": {"username": "no-avatar-user"},
+      "expected_status": 404
+    },
+    {
+      "name": "unknown_user",
+      "description": "Get avatar for non-existent user",
+      "params": {"username": "nonexistent"},
+      "expected_status": 404
+    }
+  ]
+}

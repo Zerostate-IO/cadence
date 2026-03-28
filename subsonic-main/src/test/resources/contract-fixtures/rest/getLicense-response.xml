@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Golden fixture for REST API getLicense response.
+  
+  Endpoint: /rest/getLicense.view
+  Method: GET/POST
+  Auth: Required
+  
+  Returns license information for the Subsonic server, including email,
+  validity status, and expiration dates.
+  
+  API Version: 1.13.0
+  Schema: subsonic-rest-api.xsd
+-->
+<subsonic-response xmlns="http://subsonic.org/restapi" 
+                   status="ok" 
+                   version="1.13.0">
+  <license email="user@example.com"
+           valid="true"
+           licenseExpires="2025-12-31T23:59:59"
+           trialExpires="2025-01-31T23:59:59"/>
+</subsonic-response>

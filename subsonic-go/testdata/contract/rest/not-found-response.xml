@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Golden fixture for REST API error response.
+  
+  Endpoint: /rest/*.view
+  Method: GET/POST
+  Auth: Required for most endpoints
+  
+  Description: Resource not found error response.
+  This error is returned when a requested resource (song, album, artist, etc.)
+  does not exist.
+  
+  Error code: 70 - The requested data was not found
+  
+  API Version: 1.13.0
+  Schema: subsonic-rest-api.xsd
+-->
+<subsonic-response xmlns="http://subsonic.org/restapi" 
+                   status="failed" 
+                   version="1.13.0">
+    <error code="70" message="The requested data was not found."/>
+</subsonic-response>

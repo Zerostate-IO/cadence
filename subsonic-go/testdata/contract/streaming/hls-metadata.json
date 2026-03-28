@@ -1,0 +1,66 @@
+{
+  "endpoint": "hls",
+  "classification": "v1-core",
+  "method": "GET/POST",
+  "path": "/rest/hls.view",
+  "description": "HLS video segmentation",
+  "auth_required": true,
+  "fixture_type": "behavior",
+  "contract_requirements": {
+    "http_methods": ["GET", "POST"],
+    "auth": {
+      "required": true,
+      "mechanisms": ["u+p", "u+s+t"]
+    },
+    "request_params": {
+      "id": {
+        "required": true,
+        "type": "string",
+        "description": "Video file ID"
+      },
+      "bitRate": {
+        "required": false,
+        "type": "integer",
+        "description": "Target bitrate"
+      },
+      "audioTrack": {
+        "required": false,
+        "type": "integer",
+        "description": "Audio track index"
+      }
+    },
+    "response": {
+      "type": "m3u8_playlist | ts_segments",
+      "content_type": "application/vnd.apple.mpegurl | video/MP2T",
+      "expected_status_codes": [200, 404, 403]
+    },
+    "behaviors": [
+      "Generates HLS master playlist (.m3u8)",
+      "Generates TS segments on demand",
+      "Supports multiple quality levels",
+      "Compatible with HLS-capable players"
+    ]
+  },
+  "test_scenarios": [
+    {
+      "name": "master_playlist",
+      "description": "Get HLS master playlist",
+      "params": {"id": "1"},
+      "expected_status": 200,
+      "expected_content_type": "application/vnd.apple.mpegurl"
+    },
+    {
+      "name": "not_found",
+      "description": "Non-existent video ID",
+      "params": {"id": "99999999"},
+      "expected_status": 404
+    },
+    {
+      "name": "audio_only",
+      "description": "HLS request for non-video",
+      "params": {"id": "audio-file-id"},
+      "expected_status": 400,
+      "expected_error": "Not a video file"
+    }
+  ]
+}

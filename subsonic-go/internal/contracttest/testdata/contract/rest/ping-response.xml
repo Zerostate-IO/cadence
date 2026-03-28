@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Golden fixture for REST API ping response.
+  
+  Endpoint: /rest/ping.view
+  Method: GET/POST
+  Auth: Optional (returns ok regardless, used for connectivity testing)
+  
+  This is the simplest REST response - just status and version.
+  Used to test server availability and API version compatibility.
+  
+  API Version: 1.13.0
+  Schema: subsonic-rest-api.xsd (Response complexType, no body element)
+-->
+<subsonic-response xmlns="http://subsonic.org/restapi" 
+                   status="ok" 
+                   version="1.13.0"/>

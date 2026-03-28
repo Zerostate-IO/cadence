@@ -1,0 +1,103 @@
+{
+  "endpoint": "stream",
+  "classification": "v1-core",
+  "method": "GET/POST",
+  "path": "/rest/stream.view",
+  "description": "Media streaming with transcoding support",
+  "auth_required": true,
+  "fixture_type": "behavior",
+  "contract_requirements": {
+    "http_methods": ["GET", "POST"],
+    "auth": {
+      "required": true,
+      "mechanisms": ["u+p", "u+s+t"]
+    },
+    "request_params": {
+      "id": {
+        "required": true,
+        "type": "string",
+        "description": "Media file ID"
+      },
+      "maxBitRate": {
+        "required": false,
+        "type": "integer",
+        "description": "Maximum bitrate for transcoding"
+      },
+      "format": {
+        "required": false,
+        "type": "string",
+        "description": "Target format (mp3, flac, etc.)"
+      },
+      "timeOffset": {
+        "required": false,
+        "type": "integer",
+        "description": "Start offset in seconds"
+      },
+      "size": {
+        "required": false,
+        "type": "string",
+        "description": "Video size (e.g., 640x480)"
+      },
+      "estimateContentLength": {
+        "required": false,
+        "type": "boolean",
+        "default": false
+      },
+      "converted": {
+        "required": false,
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "response": {
+      "type": "binary",
+      "content_type": "audio/mpeg | audio/flac | video/mp4 | etc.",
+      "supports_range_requests": true,
+      "expected_status_codes": [200, 206, 404, 403]
+    },
+    "behaviors": [
+      "HTTP Range request handling (bytes=0-1023 -> 206 Partial Content)",
+      "Content-Type negotiation based on format parameter",
+      "Transcoding pipeline integration",
+      "ShoutCast metadata injection (ICY headers) when requested",
+      "Video transcoding with size/timeOffset/duration"
+    ]
+  },
+  "test_scenarios": [
+    {
+      "name": "basic_stream",
+      "description": "Stream entire file",
+      "params": {"id": "1"},
+      "expected_status": 200,
+      "expected_content_type_pattern": "audio/.*|video/.*"
+    },
+    {
+      "name": "range_request",
+      "description": "Partial content request",
+      "params": {"id": "1"},
+      "headers": {"Range": "bytes=0-1023"},
+      "expected_status": 206,
+      "expected_headers": ["Content-Range", "Accept-Ranges"]
+    },
+    {
+      "name": "transcode",
+      "description": "Transcode to different format",
+      "params": {"id": "1", "maxBitRate": "128", "format": "mp3"},
+      "expected_status": 200,
+      "expected_content_type": "audio/mpeg"
+    },
+    {
+      "name": "not_found",
+      "description": "Non-existent media ID",
+      "params": {"id": "99999999"},
+      "expected_status": 404
+    },
+    {
+      "name": "unauthorized",
+      "description": "Missing auth",
+      "params": {"id": "1"},
+      "omit_auth": true,
+      "expected_status": 401
+    }
+  ]
+}

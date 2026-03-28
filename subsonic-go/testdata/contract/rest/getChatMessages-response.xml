@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<subsonic-response xmlns="http://subsonic.org/restapi" status="ok" version="1.13.0">
+    <chatMessages>
+        <chatMessage username="admin" time="NORMALIZED_TIMESTAMP" message="Hello world"/>
+        <chatMessage username="user1" time="NORMALIZED_TIMESTAMP" message="Hi there"/>
+    </chatMessages>
+</subsonic-response>

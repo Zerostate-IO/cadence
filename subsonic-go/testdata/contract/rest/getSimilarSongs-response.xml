@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<subsonic-response xmlns="http://subsonic.org/restapi" status="ok" version="1.13.0">
+    <similarSongs>
+        <song id="200" parent="45" title="Similar Song 1" album="Album 1" artist="Artist 1" 
+               isDir="false" coverArt="45" created="NORMALIZED_DATETIME" duration="180" bitRate="320" 
+               track="1" year="2020" genre="Rock" size="7200000" suffix="mp3" 
+               contentType="audio/mpeg" isVideo="false" path="similar/song1.mp3"/>
+    </similarSongs>
+</subsonic-response>

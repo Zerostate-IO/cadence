@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<subsonic-response xmlns="http://subsonic.org/restapi" status="ok" version="1.13.0">
+    <bookmarks>
+        <bookmark position="120000" username="admin" created="NORMALIZED_DATETIME" changed="NORMALIZED_DATETIME">
+            <entry id="123" parent="45" title="Bookmarked Song" album="Test Album" artist="Test Artist" 
+                   isDir="false" coverArt="45" created="NORMALIZED_DATETIME" duration="300" bitRate="320" 
+                   track="1" year="2020" genre="Rock" size="12000000" suffix="mp3" 
+                   contentType="audio/mpeg" isVideo="false" path="test/bookmarked.mp3"/>
+        </bookmark>
+    </bookmarks>
+</subsonic-response>

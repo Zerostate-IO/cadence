@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<subsonic-response xmlns="http://subsonic.org/restapi" status="ok" version="1.13.0">
+    <topSongs>
+        <song id="300" parent="45" title="Top Song 1" album="Best Album" artist="Test Artist" 
+               isDir="false" coverArt="45" created="NORMALIZED_DATETIME" duration="240" bitRate="320" 
+               track="1" year="2022" genre="Rock" size="9600000" suffix="mp3" 
+               contentType="audio/mpeg" isVideo="false" path="top/song1.mp3"/>
+        <song id="301" parent="45" title="Top Song 2" album="Best Album" artist="Test Artist" 
+               isDir="false" coverArt="45" created="NORMALIZED_DATETIME" duration="195" bitRate="320" 
+               track="2" year="2022" genre="Rock" size="7800000" suffix="mp3" 
+               contentType="audio/mpeg" isVideo="false" path="top/song2.mp3"/>
+    </topSongs>
+</subsonic-response>

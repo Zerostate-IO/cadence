@@ -1,0 +1,60 @@
+# Dockerfile for media-service
+#
+# The media streaming and transcoding server.
+# Includes ffmpeg for transcoding support.
+
+# ================================
+# Build stage
+# ================================
+FROM golang:1.22-alpine AS builder
+
+# Install build dependencies
+RUN apk add --no-cache git ca-certificates tzdata
+
+WORKDIR /build
+
+# Copy go.mod first for better layer caching
+COPY go.mod go.sum* ./
+RUN go mod download || go mod tidy
+
+# Copy source code
+COPY . .
+
+# Build the binary
+RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o /media-service ./cmd/media-service
+
+# ================================
+# Runtime stage
+# ================================
+FROM alpine:3.19
+
+# Install runtime dependencies including ffmpeg for transcoding
+RUN apk add --no-cache ca-certificates tzdata wget \
+    ffmpeg \
+    imagemagick
+
+# Create non-root user for security
+RUN addgroup -g 1000 subsonic && \
+    adduser -u 1000 -G subsonic -s /bin/sh -D subsonic
+
+WORKDIR /app
+
+# Copy binary from builder
+COPY --from=builder /media-service /app/media-service
+
+# Create directories for config, cache, and transcoding
+RUN mkdir -p /config /var/cache/subsonic/transcode && \
+    chown -R subsonic:subsonic /app /config /var/cache/subsonic
+
+# Switch to non-root user
+USER subsonic
+
+# Expose the streaming port
+EXPOSE 8081
+
+# Health check
+HEALTHCHECK --interval=10s --timeout=5s --start-period=10s --retries=3 \
+    CMD wget -q --spider http://localhost:8081/health || exit 1
+
+# Set entrypoint
+ENTRYPOINT ["/app/media-service"]

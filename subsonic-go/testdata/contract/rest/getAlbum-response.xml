@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<subsonic-response xmlns="http://subsonic.org/restapi" status="ok" version="1.13.0">
+    <album id="album-1" name="Arrival" artist="ABBA" artistId="artist-1" coverArt="al-1" songCount="2" duration="480" created="NORMALIZED_DATETIME" year="1976" genre="Pop">
+        <song id="track-1" parent="album-1" isDir="false" title="Dancing Queen" album="Arrival" artist="ABBA" track="1" year="1976" genre="Pop" coverArt="al-1" size="5000000" contentType="audio/mpeg" suffix="mp3" duration="240" bitRate="320" path="ABBA/Arrival/01 - Dancing Queen.mp3" isVideo="false" discNumber="1" created="NORMALIZED_DATETIME" albumId="album-1" artistId="artist-1" type="music"/>
+        <song id="track-2" parent="album-1" isDir="false" title="Knowing Me, Knowing You" album="Arrival" artist="ABBA" track="2" year="1976" genre="Pop" coverArt="al-1" size="4800000" contentType="audio/mpeg" suffix="mp3" duration="240" bitRate="320" path="ABBA/Arrival/02 - Knowing Me, Knowing You.mp3" isVideo="false" discNumber="1" created="NORMALIZED_DATETIME" albumId="album-1" artistId="artist-1" type="music"/>
+    </album>
+</subsonic-response>

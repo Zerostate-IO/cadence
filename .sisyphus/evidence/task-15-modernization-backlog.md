@@ -55,10 +55,31 @@ All infrastructure is additive. Default behavior is pure pass-through with no be
 
 ---
 
-## Milestone 2: Additional Read-Only Extractions (NEXT)
+## Milestone 2: Additional Read-Only Extractions (IN PROGRESS)
 
-**Status:** PENDING
+**Status:** IN PROGRESS
+**Started:** 2026-03-26
 **Dependencies:** Milestone 1 (COMPLETE)
+
+### Extracted Endpoints (Current Progress)
+
+| Priority | Endpoint | Status | Service Class |
+|----------|----------|--------|---------------|
+| 1 | `ping` | ✅ COMPLETE | `PingService.java` |
+| 2 | `getLicense` | ✅ COMPLETE | `LicenseService.java` |
+| 3 | `getGenres` | ✅ COMPLETE | `GenresService.java` |
+| 4 | `getMusicDirectory` | 🔄 IN PROGRESS | - |
+| 5 | `getIndexes` | 🔄 IN PROGRESS | - |
+| 6 | `getArtists` | PENDING | - |
+| 7 | `getArtist` | PENDING | - |
+| 8 | `getAlbum` | PENDING | - |
+| 9 | `getSong` | PENDING | - |
+| 10 | `getVideos` | PENDING | - |
+| 11 | `getNowPlaying` | PENDING | - |
+| 12 | `getPlaylists` | PENDING | - |
+| 13 | `getPlaylist` | PENDING | - |
+| 14 | `getStarred` | PENDING | - |
+| 15 | `getStarred2` | PENDING | - |
 
 ### Scope
 Extract additional read-only endpoints from RESTController using the Strangler Fig pattern established in Task 12.
@@ -98,7 +119,7 @@ Extract additional read-only endpoints from RESTController using the Strangler F
 
 ### Exit Criteria
 
-- [ ] At least 5 read-only endpoints extracted
+- [ ] At least 5 read-only endpoints extracted (3/5 complete: ping, getLicense, getGenres)
 - [ ] All extracted endpoints pass contract tests
 - [ ] Shadow parity reports clean for all extractions
 - [ ] CI workflow passes with all extractions enabled

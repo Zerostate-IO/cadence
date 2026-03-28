@@ -21,6 +21,11 @@
 
     <repositories>
         <repository>
+            <id>central</id>
+            <name>Maven Central</name>
+            <url>https://repo.maven.apache.org/maven2</url>
+        </repository>
+        <repository>
             <id>local1</id>
             <name>Local Repository 1</name>
             <url>file:repo</url>
@@ -31,19 +36,19 @@
             <url>file:../repo</url>
         </repository>
         <repository>
-            <id>java_net</id>
-            <name>download.java.net</name>
-            <url>http://download.java.net/maven/2/</url>
-        </repository>
-        <repository>
-            <id>teleal</id>
-            <name>teleal</name>
-            <url>http://teleal.org/m2</url>
+            <id>fourthline</id>
+            <name>4thline Cling Repository</name>
+            <url>https://4thline.org/m2</url>
         </repository>
     </repositories>
 
     <pluginRepositories>
         <pluginRepository>
+            <id>central</id>
+            <name>Maven Central</name>
+            <url>https://repo.maven.apache.org/maven2</url>
+        </pluginRepository>
+        <pluginRepository>
             <id>local1</id>
             <name>Local Repository 1</name>
             <url>file:repo</url>
@@ -52,10 +57,6 @@
             <id>local2</id>
             <name>Local Repository 2</name>
             <url>file:../repo</url>
-        </pluginRepository>
-        <pluginRepository>
-            <id>Codehaus Repository</id>
-            <url>http://repository.codehaus.org/</url>
         </pluginRepository>
     </pluginRepositories>
 
@@ -141,7 +142,7 @@
                 <plugin>
                     <groupId>org.jvnet.jaxb2.maven2</groupId>
                     <artifactId>maven-jaxb2-plugin</artifactId>
-                    <version>0.8.3</version>
+                    <version>0.14.0</version>
                 </plugin>
             </plugins>
         </pluginManagement>
@@ -152,11 +153,10 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <configuration>
-                    <source>1.6</source>
-                    <target>1.6</target>
+                    <source>11</source>
+                    <target>11</target>
                     <encoding>ISO-8859-1</encoding>
                     <verbose>false</verbose>
-                    <compilerVersion>1.6</compilerVersion>
                     <showWarnings>true</showWarnings>
                 </configuration>
             </plugin>

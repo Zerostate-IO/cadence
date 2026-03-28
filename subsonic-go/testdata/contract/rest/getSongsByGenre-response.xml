@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Golden fixture for REST API getSongsByGenre response.
+  
+  Endpoint: /rest/getSongsByGenre.view
+  Method: GET/POST
+  Auth: Required (u + p or u + s + t)
+  
+  Optional params:
+    - genre: Genre name to filter by
+    - offset: Pagination offset
+    - count: Maximum songs to return
+  
+  Returns songs matching the specified genre.
+  Each song contains full metadata as defined in Child complexType.
+  
+  API Version: 1.13.0
+  Schema: subsonic-rest-api.xsd (Songs, Child complexTypes)
+-->
+<subsonic-response xmlns="http://subsonic.org/restapi" 
+                   status="ok" 
+                   version="1.13.0">
+    <songsByGenre>
+        <song id="100" 
+              parent="10" 
+              isDir="false" 
+              title="Sample Rock Song"
+              album="Rock Album"
+              artist="Rock Artist"
+              track="1"
+              year="2020"
+              genre="Rock"
+              coverArt="10"
+              size="5000000"
+              contentType="audio/mpeg"
+              suffix="mp3"
+              duration="180"
+              bitRate="320"
+              path="Rock Artist/Rock Album/01 - Sample Rock Song.mp3"
+              isVideo="false"
+              discNumber="1"
+              created="NORMALIZED_DATETIME"
+              albumId="10"
+              artistId="1"
+              type="music"/>
+    </songsByGenre>
+</subsonic-response>

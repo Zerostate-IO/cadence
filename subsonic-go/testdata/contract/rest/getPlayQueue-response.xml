@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<subsonic-response xmlns="http://subsonic.org/restapi" status="ok" version="1.13.0">
+    <playQueue username="admin" current="123" position="45000" changed="NORMALIZED_DATETIME" changedBy="admin">
+        <entry id="123" parent="45" title="Test Song" album="Test Album" artist="Test Artist" isDir="false" 
+               coverArt="45" created="NORMALIZED_DATETIME" duration="180" bitRate="320" 
+               track="1" year="2020" genre="Rock" size="7200000" suffix="mp3" 
+               contentType="audio/mpeg" isVideo="false" path="test/test-song.mp3"/>
+        <entry id="124" parent="45" title="Second Song" album="Test Album" artist="Test Artist" isDir="false" 
+               coverArt="45" created="NORMALIZED_DATETIME" duration="210" bitRate="320" 
+               track="2" year="2020" genre="Rock" size="8400000" suffix="mp3" 
+               contentType="audio/mpeg" isVideo="false" path="test/second-song.mp3"/>
+    </playQueue>
+</subsonic-response>

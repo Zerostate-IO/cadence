@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Golden fixture for REST API getMusicDirectory response.
+  
+  Endpoint: /rest/getMusicDirectory.view
+  Method: GET/POST
+  Auth: Required
+  
+  Returns contents of a music directory, including subdirectories and songs.
+  
+  API Version: 1.13.0
+  Schema: subsonic-rest-api.xsd
+-->
+<subsonic-response xmlns="http://subsonic.org/restapi" 
+                   status="ok" 
+                   version="1.13.0">
+  <directory id="1" name="Music">
+    <!-- Subdirectory child -->
+    <child id="2" 
+           parent="1" 
+           isDir="true" 
+           title="Albums" 
+           album="Albums" 
+           artist="Various Artists"
+           coverArt="2"
+           path="Music/Albums"
+           created="NORMALIZED_TIMESTAMP"/>
+    <!-- Song child -->
+    <child id="3" 
+           parent="1" 
+           isDir="false" 
+           title="Sample Track" 
+           album="Greatest Hits" 
+           artist="Sample Artist"
+           coverArt="3"
+           size="5000000" 
+           contentType="audio/mpeg" 
+           suffix="mp3"
+           path="Music/sample-track.mp3"
+           duration="210" 
+           bitRate="192" 
+           track="1" 
+           year="2020" 
+           genre="Rock"
+           created="NORMALIZED_TIMESTAMP"/>
+  </directory>
+</subsonic-response>
