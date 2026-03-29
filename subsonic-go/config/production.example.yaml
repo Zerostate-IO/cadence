@@ -1,0 +1,132 @@
+# Production Configuration Template
+#
+# Copy this file to config/production.yaml and customize for your deployment.
+# Environment variables override YAML settings.
+#
+# CRITICAL: All REQUIRED_* variables must be set before production deployment.
+# The services will fail to start with actionable error messages if any are missing.
+#
+# Usage:
+#   cp config/production.example.yaml config/production.yaml
+#   # Edit production.yaml with your values
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+
+# =============================================================================
+# DATABASE CONFIGURATION (REQUIRED)
+# =============================================================================
+# PostgreSQL connection settings - all fields required for production.
+database:
+  host: ${DB_HOST}           # REQUIRED: PostgreSQL hostname
+  port: 5432                 # PostgreSQL port (default: 5432)
+  name: ${DB_NAME}           # REQUIRED: Database name (default: subsonic)
+  user: ${DB_USER}           # REQUIRED: Database user
+  password: ${DB_PASSWORD}   # REQUIRED: Database password (use env var, never commit!)
+  ssl_mode: require          # SSL mode: disable, require, verify-ca, verify-full
+
+# =============================================================================
+# STORAGE CONFIGURATION (REQUIRED)
+# =============================================================================
+# Media library storage configuration.
+# Choose ONE provider: local, nas, or s3
+storage:
+  # Provider type: local (direct mount), nas (network mount), or s3 (object storage)
+  provider: ${STORAGE_PROVIDER}  # REQUIRED: local | nas | s3
+  
+  # Media library paths (comma-separated in env: MEDIA_PATHS)
+  # REQUIRED for local/nas providers. Ignored for s3.
+  # Example: /media/music,/media/videos
+  media_paths:
+    - ${MEDIA_PATH_1:-/music}
+    # - ${MEDIA_PATH_2}
+    # - ${MEDIA_PATH_3}
+  
+  # Cache directory for transcoded files, cover art, etc.
+  cache_path: ${CACHE_PATH:-/var/cache/subsonic}
+  
+  # S3 Configuration (only required when provider=s3)
+  # s3:
+  #   endpoint: https://s3.amazonaws.com
+  #   bucket: ${S3_BUCKET}              # REQUIRED if provider=s3
+  #   region: us-east-1
+  #   access_key_id: ${AWS_ACCESS_KEY_ID}     # REQUIRED if provider=s3
+  #   secret_access_key: ${AWS_SECRET_ACCESS_KEY}  # REQUIRED if provider=s3
+  #   use_path_style: false  # Set true for MinIO
+
+# =============================================================================
+# CORE-APP CONFIGURATION
+# =============================================================================
+# Primary API and web UI server.
+core_app:
+  listen_addr: ":8080"       # External listen address
+  
+  # URL for internal communication with media-service
+  media_service_url: http://media-service:8081
+  
+  # Session secret for web UI authentication
+  # REQUIRED for production: must be a secure random string (32+ chars)
+  session_secret: ${SESSION_SECRET}
+  
+  # Path to built frontend assets (Docker sets this automatically)
+  # frontend_dist_path: /app/dist
+  
+  # Trusted proxy headers (for reverse proxy deployments)
+  trusted_proxies:
+    - 10.0.0.0/8
+    - 172.16.0.0/12
+    - 192.168.0.0/16
+
+# =============================================================================
+# MEDIA-SERVICE CONFIGURATION
+# =============================================================================
+# Handles streaming, downloads, transcoding, and cover art.
+media_service:
+  listen_addr: ":8081"       # Internal listen address (proxied by core-app)
+  
+  # Directory for transcoded media files
+  transcode_dir: /var/cache/subsonic/transcode
+  
+  # Transcoding profiles (ffmpeg required)
+  transcode_profiles:
+    mp3:
+      command: ffmpeg -i %s -ab %bk -y
+      suffix: mp3
+      mime_type: audio/mpeg
+    opus:
+      command: ffmpeg -i %s -c:a libopus -b:a %bk -y
+      suffix: opus
+      mime_type: audio/opus
+  
+  # Maximum concurrent transcode jobs
+  max_concurrent_transcodes: 4
+
+# =============================================================================
+# WORKER CONFIGURATION
+# =============================================================================
+# Background scanner and scheduled jobs.
+worker:
+  listen_addr: ":8082"       # Internal health endpoint only
+  
+  # How often to scan for media changes
+  scan_interval: 5m
+  
+  # Number of concurrent scan workers
+  concurrent_scans: 2
+  
+  # Perform full scan on startup (set false for faster restarts after initial setup)
+  full_scan_on_start: false
+
+# =============================================================================
+# LOGGING CONFIGURATION
+# =============================================================================
+logging:
+  level: ${LOG_LEVEL:-info}   # debug, info, warn, error
+  format: ${LOG_FORMAT:-json} # json, text
+
+# =============================================================================
+# SUBSONIC API COMPATIBILITY
+# =============================================================================
+# Settings for Subsonic API compatibility.
+subsonic:
+  api_version: "1.16.1"      # Supported Subsonic API version
+  default_client: "Subsonic-Go"
+  legacy_auth: true           # Enable legacy authentication methods

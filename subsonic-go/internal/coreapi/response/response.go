@@ -434,3 +434,92 @@ type User struct {
 	MaxBitRate        int     `xml:"maxBitRate,attr,omitempty"`
 	Folder            []int64 `xml:"folder,omitempty"`
 }
+
+// PodcastsResponse represents a getPodcasts response.
+type PodcastsResponse struct {
+	BaseResponse
+	Podcasts *Podcasts `xml:"podcasts"`
+}
+
+// Podcasts contains a list of podcast channels.
+type Podcasts struct {
+	Channels []PodcastChannel `xml:"channel"`
+}
+
+// PodcastChannel represents a podcast channel/feed.
+type PodcastChannel struct {
+	ID               string           `xml:"id,attr"`
+	URL              string           `xml:"url,attr"`
+	Title            string           `xml:"title,attr"`
+	Description      string           `xml:"description,attr,omitempty"`
+	CoverArt         string           `xml:"coverArt,attr,omitempty"`
+	OriginalImageURL string           `xml:"originalImageUrl,attr,omitempty"`
+	Status           string           `xml:"status,attr"`
+	Episodes         []PodcastEpisode `xml:"episode"`
+}
+
+// PodcastEpisode represents a single podcast episode.
+type PodcastEpisode struct {
+	ID          string `xml:"id,attr"`
+	StreamID    string `xml:"streamId,attr"`
+	ChannelID   string `xml:"channelId,attr"`
+	Title       string `xml:"title,attr"`
+	Description string `xml:"description,attr,omitempty"`
+	PublishDate string `xml:"publishDate,attr,omitempty"`
+	Status      string `xml:"status,attr"`
+	Parent      string `xml:"parent,attr,omitempty"`
+	IsDir       bool   `xml:"isDir,attr"`
+	Year        int    `xml:"year,attr,omitempty"`
+	Genre       string `xml:"genre,attr,omitempty"`
+	CoverArt    string `xml:"coverArt,attr,omitempty"`
+	Size        int64  `xml:"size,attr,omitempty"`
+	ContentType string `xml:"contentType,attr,omitempty"`
+	Suffix      string `xml:"suffix,attr,omitempty"`
+	Duration    int    `xml:"duration,attr,omitempty"`
+	BitRate     int    `xml:"bitRate,attr,omitempty"`
+	Path        string `xml:"path,attr,omitempty"`
+	PlayCount   int    `xml:"playCount,attr,omitempty"`
+}
+
+// NewestPodcastsResponse represents a getNewestPodcasts response.
+type NewestPodcastsResponse struct {
+	BaseResponse
+	NewestPodcasts *NewestPodcasts `xml:"newestPodcasts"`
+}
+
+// NewestPodcasts contains a list of recent podcast episodes.
+type NewestPodcasts struct {
+	Episodes []PodcastEpisode `xml:"episode"`
+}
+
+// InternetRadioStationsResponse represents a getInternetRadioStations response.
+type InternetRadioStationsResponse struct {
+	BaseResponse
+	InternetRadioStations *InternetRadioStations `xml:"internetRadioStations"`
+}
+
+// InternetRadioStations contains a list of radio stations.
+type InternetRadioStations struct {
+	Stations []InternetRadioStation `xml:"internetRadioStation"`
+}
+
+// InternetRadioStation represents a single internet radio station.
+type InternetRadioStation struct {
+	ID          string `xml:"id,attr"`
+	Name        string `xml:"name,attr"`
+	StreamURL   string `xml:"streamUrl,attr"`
+	HomepageURL string `xml:"homepageUrl,attr,omitempty"`
+}
+
+// LyricsResponse represents a getLyrics response.
+type LyricsResponse struct {
+	BaseResponse
+	Lyrics *Lyrics `xml:"lyrics"`
+}
+
+// Lyrics represents song lyrics.
+type Lyrics struct {
+	Artist string `xml:"artist,omitempty"`
+	Title  string `xml:"title,omitempty"`
+	Value  string `xml:",chardata"`
+}

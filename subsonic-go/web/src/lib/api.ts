@@ -32,7 +32,7 @@ async function request<T>(path: string, options: ApiOptions = {}): Promise<T> {
       ...headers,
     },
     body: body ? JSON.stringify(body) : undefined,
-    credentials: 'include', // Include cookies for session auth
+    credentials: 'include',
   })
 
   if (!response.ok) {
@@ -47,10 +47,19 @@ async function request<T>(path: string, options: ApiOptions = {}): Promise<T> {
       message = response.statusText || message
     }
 
-    throw new ApiError(response.status, message, code)
+    const error = new ApiError(response.status, message, code)
+
+    if (response.status === 401) {
+      window.dispatchEvent(
+        new CustomEvent('subsonic:api-error', {
+          detail: { error },
+        })
+      )
+    }
+
+    throw error
   }
 
-  // Handle 204 No Content
   if (response.status === 204) {
     return undefined as T
   }

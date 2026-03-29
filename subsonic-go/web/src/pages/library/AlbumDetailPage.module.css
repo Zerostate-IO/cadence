@@ -1,0 +1,113 @@
+.container {
+  padding: var(--space-6);
+}
+.loading {
+  padding: var(--space-6);
+  color: var(--text-secondary);
+}
+.error {
+  padding: var(--space-6);
+  color: var(--text-error);
+}
+.header {
+  display: flex;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+.cover {
+  width: 200px;
+  height: 200px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-raised);
+}
+.placeholder svg {
+  width: 64px;
+  height: 64px;
+  color: var(--text-muted);
+}
+.info {
+  flex: 1;
+}
+.title {
+  font-size: var(--text-3xl);
+  font-weight: var(--font-bold);
+  color: var(--text-primary);
+  margin: 0 0 var(--space-2);
+}
+.artistLink {
+  font-size: var(--text-base);
+  color: var(--color-primary-500);
+  text-decoration: none;
+}
+.artistLink:hover {
+  text-decoration: underline;
+}
+.meta {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin: var(--space-2) 0 0;
+}
+.meta span:not(:last-child)::after {
+  content: ' · ';
+}
+.section {
+  margin-top: var(--space-6);
+}
+.sectionTitle {
+  font-size: var(--text-xl);
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+  margin: 0 0 var(--space-4);
+}
+.songList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.songItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-overlay);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-2);
+}
+.trackNumber {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  width: 32px;
+  text-align: center;
+}
+.songInfo {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  min-width: 0;
+}
+.songTitle {
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.songDuration {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}

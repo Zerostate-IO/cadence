@@ -13,7 +13,6 @@ package websession
 import (
 	"context"
 	"crypto/rand"
-	"crypto/subtle"
 	"encoding/base64"
 	"net/http"
 	"time"
@@ -254,7 +253,9 @@ func GetUsername(ctx context.Context) string {
 	return session.Username
 }
 
-// ConstantTimeCompare compares two strings in constant time.
-func ConstantTimeCompare(a, b string) bool {
-	return subtle.ConstantTimeCompare([]byte(a), []byte(b)) == 1
+// StopCleanup stops all cleanup goroutines started by the manager.
+// It is called after the manager is no longer needed.
+func (m *Manager) StopCleanup() {
+	// No-op - MemoryStore doesn't have background cleanup
+	// The cleanup ticker handles this
 }

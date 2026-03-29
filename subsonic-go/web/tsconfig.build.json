@@ -1,0 +1,41 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx"
+    "strict": true
+    "noUnusedLocals": true,
+    "noUnusedParameters": true
+    "noFallthroughCasesInSwitch": true
+    "noUncheckedIndexedAccess": true
+    "paths": {
+      "baseUrl": ".",
+      "paths": {
+        "@/*": [
+          "src/*"
+        ],
+        "@components/*": [
+          "src/components/*"
+        ],
+        "@features/*": [
+          "src/features/*"
+        ],
+        "@lib/*": [
+          "src/lib/*"
+        ],
+        "@hooks/*": [
+          "src/hooks/*"
+      ]
+    }
+  },
+  "exclude": [
+    "node_modules",
+  ],
+  "include": ["**/*.test.ts", "**/*.test.tsx"]
+}

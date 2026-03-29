@@ -1,0 +1,122 @@
+.container {
+  padding: var(--space-6);
+}
+.loading {
+  padding: var(--space-6);
+  color: var(--text-secondary);
+}
+.error {
+  padding: var(--space-6);
+  color: var(--text-error);
+}
+.header {
+  display: flex;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+.cover {
+  width: 200px;
+  height: 200px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-raised);
+}
+.placeholder svg {
+  width: 64px;
+  height: 64px;
+  color: var(--text-muted);
+}
+.info {
+  flex: 1;
+}
+.title {
+  font-size: var(--text-3xl);
+  font-weight: var(--font-bold);
+  color: var(--text-primary);
+  margin: 0 0 var(--space-2);
+}
+.meta {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  margin: 0;
+}
+.section {
+  margin-top: var(--space-6);
+}
+.sectionTitle {
+  font-size: var(--text-xl);
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+  margin: 0 0 var(--space-4);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--space-4);
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-3);
+  background: var(--surface-overlay);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-default),
+              border-color var(--duration-fast) var(--ease-default);
+}
+.card:hover {
+  background: var(--surface-raised);
+  border-color: var(--color-primary-500);
+}
+.cardCover {
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: var(--space-3);
+}
+.cardCover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cardPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-raised);
+}
+.cardPlaceholder svg {
+  width: 48px;
+  height: 48px;
+  color: var(--text-muted);
+}
+.cardTitle {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--text-primary);
+  margin: 0 0 var(--space-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cardMeta {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  margin: 0;
+}

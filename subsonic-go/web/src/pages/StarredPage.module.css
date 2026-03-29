@@ -1,0 +1,21 @@
+.container {
+  padding: var(--space-6);
+}
+
+.loading {
+  padding: var(--space-6);
+  color: var(--text-secondary);
+}
+
+.title {
+  font-size: var(--text-3xl);
+  font-weight: var(--font-bold);
+  color: var(--text-primary);
+  margin: 0 0 var(--space-6);
+}
+
+.empty {
+  text-align: center;
+  color: var(--text-secondary);
+  padding: var(--space-8);
+}

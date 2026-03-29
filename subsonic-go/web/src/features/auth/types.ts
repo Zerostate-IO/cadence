@@ -25,4 +25,5 @@ export interface AuthContextValue extends AuthState {
   login: (credentials: LoginCredentials) => Promise<void>
   logout: () => Promise<void>
   clearError: () => void
+  invalidateSession: () => void
 }

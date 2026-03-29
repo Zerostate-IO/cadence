@@ -100,7 +100,7 @@ type CoreAppConfig struct {
 	ListenAddr       string `yaml:"listen_addr" env:"CORE_APP_LISTEN_ADDR"`
 	MediaServiceURL  string `yaml:"media_service_url" env:"MEDIA_SERVICE_URL"`
 	SessionSecret    string `yaml:"session_secret" env:"SESSION_SECRET"`
-	FrontendDistPath string `yaml:"frontend_dist_path"`
+	FrontendDistPath string `yaml:"frontend_dist_path" env:"FRONTEND_DIST_PATH"`
 }
 
 // MediaServiceConfig holds media-service specific configuration.
@@ -229,6 +229,9 @@ func applyEnvVars(cfg *Config) {
 	}
 	if v := os.Getenv("SESSION_SECRET"); v != "" {
 		cfg.CoreApp.SessionSecret = v
+	}
+	if v := os.Getenv("FRONTEND_DIST_PATH"); v != "" {
+		cfg.CoreApp.FrontendDistPath = v
 	}
 
 	// Media Service

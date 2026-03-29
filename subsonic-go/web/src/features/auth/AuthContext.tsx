@@ -14,19 +14,26 @@ const initialState: AuthState = {
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<AuthState>(initialState)
 
-  // Check for existing session on mount
   useEffect(() => {
     const checkSession = async () => {
       try {
         const user = await api.get<User>('/api/session')
-        setState({
-          user,
-          isAuthenticated: true,
-          isLoading: false,
-          error: null,
-        })
+        if (user) {
+          setState({
+            user,
+            isAuthenticated: true,
+            isLoading: false,
+            error: null,
+          })
+        } else {
+          setState({
+            user: null,
+            isAuthenticated: false,
+            isLoading: false,
+            error: null,
+          })
+        }
       } catch {
-        // No valid session
         setState({
           user: null,
           isAuthenticated: false,
@@ -76,12 +83,37 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
+  const invalidateSession = useCallback(() => {
+    setState(prev => {
+      if (!prev.isAuthenticated) return prev
+      return {
+        user: null,
+        isAuthenticated: false,
+        isLoading: false,
+        error: 'Session expired. Please log in again.',
+      }
+    })
+  }, [])
+
+  useEffect(() => {
+    const handleApiError = (event: CustomEvent<{ error: { status: number } }>) => {
+      if (event.detail.error.status === 401) {
+        invalidateSession()
+      }
+    }
+
+    window.addEventListener('subsonic:api-error', handleApiError as EventListener)
+    return () => {
+      window.removeEventListener('subsonic:api-error', handleApiError as EventListener)
+    }
+  }, [invalidateSession])
+
   const clearError = useCallback(() => {
     setState(prev => ({ ...prev, error: null }))
   }, [])
 
   return (
-    <AuthContext.Provider value={{ ...state, login, logout, clearError }}>
+    <AuthContext.Provider value={{ ...state, login, logout, clearError, invalidateSession }}>
       {children}
     </AuthContext.Provider>
   )

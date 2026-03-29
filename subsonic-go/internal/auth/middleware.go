@@ -40,16 +40,24 @@ type MiddlewareConfig struct {
 // Middleware creates an HTTP middleware that validates Subsonic API authentication.
 //
 // The middleware follows the validation order from Java's RESTRequestParameterProcessingFilter:
-//  1. Check for missing required parameters (u, p or s+t, v, c)
-//  2. Check API version compatibility
-//  3. Authenticate user
-//  4. Check license (always passes in open-source rebuild)
+//  1. Check for pre-authenticated session (e.g., web session)
+//  2. Check for missing required parameters (u, p or s+t, v, c)
+//  3. Check API version compatibility
+//  4. Authenticate user
+//  5. Check license (always passes in open-source rebuild)
 //
 // If authentication fails, an XML error response is written and the request is terminated.
 // If authentication succeeds, the username is stored in the request context.
 func Middleware(cfg MiddlewareConfig) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			// Check if already authenticated via web session (pre-authenticated context)
+			if username := GetUsername(r.Context()); username != "" {
+				// Already authenticated via web session, skip Subsonic auth
+				next.ServeHTTP(w, r)
+				return
+			}
+
 			// Extract parameters from request
 			params := ExtractParams(r)
 

@@ -384,4 +384,61 @@ ctx = context.WithValue(ctx, UsernameKey, username)
 
 This allows direct value setting in tests without creating custom context structs.
 
+```
+
+## 2026-03-28: Task 16 - Clean-Room Rebuild for Release Artifacts
+
+Task 16 was executed as a clean-room rebuild after three contaminated retries due to Task 14/15 spillover contaminating the deliverable set.
+
+ The key learnings from this rebuild:
+
+### Clean-Room Isolation Protocol
+1. **Git stash for captures modified tracked files** but NOT untracked files
+2. **Untracked files must be manually removed before rebuilding**3. **Verification must strict workspace-is-empty check before proceeding**
+
+### Strict-Mode Counter Bug Pattern
+In bash scripts with `set -euo pipefail`, counter increments like `((var++))` fail with exit code 1 when starting from 0 under `set -e`.
+
+**Fix**: Use pre-increment `((++var))` or addition assignment `var=$((var + 1))`
+Example:
+```bash
+# WRONG - fails under set -e if var starts at 0
+((FAILED++))
+
+# CORRECT - always works
+((++FAILED))
+FAILED=$((FAILED + 1))
+```
+This pattern is critical for health-check and gate scripts that must report all failures in one run.
+
+### Workflow YAML Syntax Error Pattern
+The GitHub Actions workflow YAML must careful indentation:
+- The `workflow_dispatch` trigger should NOT have `branches:` nested under `inputs:`
+- The `defaults.run.working-directory` must proper nested structure
+- Use `cache-dependency-path` for Go/Node caches
+Example:
+```yaml
+# WRONG - branches under workflow_dispatch.inputs
+workflow_dispatch:
+  inputs:
+    ref:
+  branches:          # <-- INVALID, causes syntax error
+    - main
+    - master
+
+# CORRECT - only valid workflow_dispatch keys
+workflow_dispatch:
+  inputs:
+    ref:
+      description: 'Optional ref to build'
+  ```
+
+This prevents YAML parsing errors and CI failures.
+
+### Evidence File Must Reflect Actual Verification State
+Evidence files should document:
+- What was built/created
+- Verification commands that can be run
+- Actual test results (pass/fail/skip)
+- Do NOT fabricate runtime success if services weren't actually running
 

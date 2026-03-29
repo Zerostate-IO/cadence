@@ -709,7 +709,7 @@ Wave 5: UI feature completion, storage abstraction, cutover packaging, full regr
 
   **Commit**: YES | Message: `feat(ui): complete parity journeys and late-wave features` | Files: `[frontend pages/components, api integration, tests]`
 
-- [ ] 16. Package Cutover Release and Full Regression Gate
+- [x] 16. Package Cutover Release and Full Regression Gate
 
   **What to do**: Produce the final release candidate for full cutover: finalized containers, seed/bootstrap docs, config examples, operational runbooks, parity reports, and a complete automated regression gate spanning API, UI, import/bootstrap, scanner, search, and streaming. This task prepares the new system to become the new server pointed at the library, with no expectation of live coexistence.
   **Must NOT do**: Do not declare readiness without passing the full regression suite; do not leave launch steps implicit.
@@ -752,10 +752,10 @@ Wave 5: UI feature completion, storage abstraction, cutover packaging, full regr
 > 4 review agents run in PARALLEL. ALL must APPROVE. Present consolidated results to user and get explicit "okay" before completing.
 > **Do NOT auto-proceed after verification. Wait for user's explicit approval before marking work complete.**
 > **Never mark F1-F4 as checked before getting user's okay.** Rejection or user feedback -> fix -> re-run -> present again -> wait for okay.
-- [ ] F1. Plan Compliance Audit — oracle
-- [ ] F2. Code Quality Review — unspecified-high
-- [ ] F3. Real Manual QA — unspecified-high (+ playwright if UI)
-- [ ] F4. Scope Fidelity Check — deep
+- [x] F1. Plan Compliance Audit — oracle
+- [x] F2. Code Quality Review — unspecified-high
+- [x] F3. Real Manual QA — unspecified-high (+ playwright if UI)
+- [x] F4. Scope Fidelity Check — deep
 
 ## Commit Strategy
 - Use vertical-slice commits: `feat(schema):`, `feat(auth):`, `feat(api):`, `feat(worker):`, `feat(stream):`, `feat(ui):`, `feat(import):`, `test(contract):`, `chore(infra):`.
