@@ -106,6 +106,14 @@ export default function MainLayout() {
             <span className={styles.navText}>Radio</span>
           </NavLink>
 
+          <NavLink to="/requests" className={({ isActive }) => `${styles.navLink} ${isActive ? styles.active : ''}`}>
+            <svg className={styles.navIcon} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+              <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" strokeDasharray="4 3"/>
+            </svg>
+            <span className={styles.navText}>Requests</span>
+          </NavLink>
+
           <NavLink to="/search" className={({ isActive }) => `${styles.navLink} ${isActive ? styles.active : ''}`}>
             <svg className={styles.navIcon} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="2"/>

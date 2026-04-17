@@ -16,6 +16,7 @@ import SharesPage from '@/pages/SharesPage'
 import BookmarksPage from '@/pages/BookmarksPage'
 import PodcastsPage from '@/pages/PodcastsPage'
 import RadioPage from '@/pages/RadioPage'
+import RequestsPage from '@/pages/RequestsPage'
 import AdminUsersPage from '@/pages/admin/AdminUsersPage'
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
@@ -87,6 +88,7 @@ export default function App() {
         <Route path="bookmarks" element={<BookmarksPage />} />
         <Route path="podcasts" element={<PodcastsPage />} />
         <Route path="radio" element={<RadioPage />} />
+        <Route path="requests" element={<RequestsPage />} />
         <Route path="admin" element={<Navigate to="/admin/users" replace />} />
         <Route
           path="admin/users"
