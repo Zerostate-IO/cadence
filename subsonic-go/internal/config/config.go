@@ -66,6 +66,7 @@ type Config struct {
 	CoreApp      CoreAppConfig      `yaml:"core_app"`
 	MediaService MediaServiceConfig `yaml:"media_service"`
 	Worker       WorkerConfig       `yaml:"worker"`
+	Harmonia     HarmoniaConfig     `yaml:"harmonia"`
 }
 
 // DatabaseConfig holds PostgreSQL connection settings.
@@ -117,6 +118,44 @@ type WorkerConfig struct {
 	FullScanOnStart bool          `yaml:"full_scan_on_start"`
 }
 
+// HarmoniaConfig holds configuration for the Harmonia integration client.
+// When Enabled is false, all Harmonia-dependent features degrade gracefully
+// without affecting normal library browse/playback flows.
+type HarmoniaConfig struct {
+	// Enabled controls whether Harmonia integration is active.
+	// When false, request-related features return degraded errors
+	// but normal Subsonic API paths work normally.
+	Enabled bool `yaml:"enabled" env:"HARMONIA_ENABLED"`
+
+	// BaseURL is the Harmonia service root URL (e.g., http://localhost:9090).
+	BaseURL string `yaml:"base_url" env:"HARMONIA_BASE_URL"`
+
+	// IntegrationToken is the pre-shared bearer token for /integration/v1/* endpoints.
+	IntegrationToken string `yaml:"integration_token" env:"HARMONIA_INTEGRATION_TOKEN"`
+
+	// PollInterval controls how frequently subsonic-go polls Harmonia for
+	// request status updates. Must be >= 30s per contract.
+	PollInterval time.Duration `yaml:"poll_interval" env:"HARMONIA_POLL_INTERVAL"`
+
+	// HTTPTimeout is the per-request HTTP client timeout. Contract recommends 30s.
+	HTTPTimeout time.Duration `yaml:"http_timeout" env:"HARMONIA_HTTP_TIMEOUT"`
+
+	// ConnectTimeout is the TCP connection timeout. Contract recommends 5s.
+	ConnectTimeout time.Duration `yaml:"connect_timeout" env:"HARMONIA_CONNECT_TIMEOUT"`
+
+	// RetryCount is the number of retries for transient failures (5xx, network errors).
+	RetryCount int `yaml:"retry_count" env:"HARMONIA_RETRY_COUNT"`
+
+	// HealthCheckInterval controls how often the background health probe runs.
+	// Contract recommends 60s.
+	HealthCheckInterval time.Duration `yaml:"health_check_interval" env:"HARMONIA_HEALTH_CHECK_INTERVAL"`
+}
+
+// IsConfigured returns true if Harmonia has enough configuration to attempt connections.
+func (h *HarmoniaConfig) IsConfigured() bool {
+	return h.BaseURL != "" && h.IntegrationToken != ""
+}
+
 // Load loads configuration from the specified YAML file path and overlays
 // environment variables on top. If no path is provided, only environment
 // variables are used.
@@ -164,6 +203,13 @@ func DefaultConfig() *Config {
 			ScanInterval:    5 * time.Minute,
 			ConcurrentScans: 2,
 			FullScanOnStart: true,
+		},
+		Harmonia: HarmoniaConfig{
+			PollInterval:        30 * time.Second,
+			HTTPTimeout:         30 * time.Second,
+			ConnectTimeout:      5 * time.Second,
+			RetryCount:          3,
+			HealthCheckInterval: 60 * time.Second,
 		},
 	}
 }
@@ -254,6 +300,42 @@ func applyEnvVars(cfg *Config) {
 	if v := os.Getenv("CONCURRENT_SCANS"); v != "" {
 		if n, err := strconv.Atoi(v); err == nil {
 			cfg.Worker.ConcurrentScans = n
+		}
+	}
+
+	// Harmonia
+	if v := os.Getenv("HARMONIA_ENABLED"); v != "" {
+		cfg.Harmonia.Enabled = v == "true" || v == "1"
+	}
+	if v := os.Getenv("HARMONIA_BASE_URL"); v != "" {
+		cfg.Harmonia.BaseURL = v
+	}
+	if v := os.Getenv("HARMONIA_INTEGRATION_TOKEN"); v != "" {
+		cfg.Harmonia.IntegrationToken = v
+	}
+	if v := os.Getenv("HARMONIA_POLL_INTERVAL"); v != "" {
+		if d, err := time.ParseDuration(v); err == nil {
+			cfg.Harmonia.PollInterval = d
+		}
+	}
+	if v := os.Getenv("HARMONIA_HTTP_TIMEOUT"); v != "" {
+		if d, err := time.ParseDuration(v); err == nil {
+			cfg.Harmonia.HTTPTimeout = d
+		}
+	}
+	if v := os.Getenv("HARMONIA_CONNECT_TIMEOUT"); v != "" {
+		if d, err := time.ParseDuration(v); err == nil {
+			cfg.Harmonia.ConnectTimeout = d
+		}
+	}
+	if v := os.Getenv("HARMONIA_RETRY_COUNT"); v != "" {
+		if n, err := strconv.Atoi(v); err == nil {
+			cfg.Harmonia.RetryCount = n
+		}
+	}
+	if v := os.Getenv("HARMONIA_HEALTH_CHECK_INTERVAL"); v != "" {
+		if d, err := time.ParseDuration(v); err == nil {
+			cfg.Harmonia.HealthCheckInterval = d
 		}
 	}
 }
