@@ -7,7 +7,7 @@
 #
 # Services:
 #   - core-app:      Primary API + UI server (port 8080)
-#   - media-service: Streaming/transcoding server (port 8081)
+#   - media-service: Streaming/transcoding server (internal-only)
 #   - worker:        Background scanner/jobs (no HTTP)
 #   - postgres:      PostgreSQL database (port 5432)
 #
@@ -90,8 +90,6 @@ services:
       - ./config:/config:ro
       - media_data:/music:ro
       - cache_data:/var/cache/subsonic
-    ports:
-      - "8081:8081"
     healthcheck:
       test: ["CMD", "wget", "-q", "--spider", "http://localhost:8081/health"]
       interval: 10s

@@ -20,8 +20,9 @@ RUN go mod download || go mod tidy
 # Copy source code
 COPY . .
 
-# Build the binary
-RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o /worker ./cmd/worker
+# Build the binaries
+RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o /worker ./cmd/worker && \
+    CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o /import ./cmd/import
 
 # ================================
 # Runtime stage
@@ -37,8 +38,9 @@ RUN addgroup -g 1000 subsonic && \
 
 WORKDIR /app
 
-# Copy binary from builder
+# Copy binaries from builder
 COPY --from=builder /worker /app/worker
+COPY --from=builder /import /app/import
 
 # Create directories for config and cache
 RUN mkdir -p /config /var/cache/subsonic && \

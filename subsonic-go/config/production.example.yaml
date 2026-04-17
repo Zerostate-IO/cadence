@@ -127,6 +127,6 @@ logging:
 # =============================================================================
 # Settings for Subsonic API compatibility.
 subsonic:
-  api_version: "1.16.1"      # Supported Subsonic API version
+  api_version: "1.13.0"      # Supported Subsonic API version
   default_client: "Subsonic-Go"
   legacy_auth: true           # Enable legacy authentication methods

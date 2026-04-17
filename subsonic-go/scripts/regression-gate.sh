@@ -15,7 +15,7 @@
 # Requirements:
 #   - Docker and docker compose installed
 #   - Services running (docker compose up -d)
-#   - Database bootstrapped (./bin/import run)
+#   - Database bootstrapped (docker compose exec worker /app/import run)
 
 set -euo pipefail
 
@@ -94,11 +94,9 @@ check_services_running() {
 
 check_health_endpoints() {
     log_check "Health Endpoints"
-    
+
     local endpoints=(
         "core-app:http://localhost:8080/health"
-        "media-service:http://localhost:8081/health"
-        "worker:http://localhost:8082/health"
     )
     local all_healthy=true
     local endpoint
@@ -118,12 +116,59 @@ check_health_endpoints() {
             all_healthy=false
         fi
     done
+
+    local media_response
+    if media_response=$(docker compose exec -T media-service wget -qO- http://localhost:8081/health 2>/dev/null); then
+        if echo "$media_response" | grep -q '"healthy"'; then
+            log_info "  media-service: healthy"
+        else
+            log_error "  media-service: unhealthy ($media_response)"
+            all_healthy=false
+        fi
+    else
+        log_error "  media-service: no response"
+        all_healthy=false
+    fi
+
+    local worker_response
+    if worker_response=$(docker compose exec -T worker wget -qO- http://localhost:8082/health 2>/dev/null); then
+        if echo "$worker_response" | grep -q '"healthy"'; then
+            log_info "  worker: healthy"
+        else
+            log_error "  worker: unhealthy ($worker_response)"
+            all_healthy=false
+        fi
+    else
+        log_error "  worker: no response"
+        all_healthy=false
+    fi
     
     if $all_healthy; then
         check_pass "Health Endpoints"
         return 0
     else
         check_fail "Health Endpoints"
+        return 1
+    fi
+}
+
+check_api_license() {
+    log_check "API: License Compatibility"
+
+    local response
+    if response=$(curl -sf "http://localhost:8080/rest/getLicense?u=admin&p=admin&v=1.13.0&c=regression-test&f=json" 2>/dev/null); then
+        if echo "$response" | grep -q '"license"' && echo "$response" | grep -q '"valid":true'; then
+            log_info "  getLicense returned always-enabled compatibility payload"
+            check_pass "API: License Compatibility"
+            return 0
+        else
+            log_error "  getLicense failed: $response"
+            check_fail "API: License Compatibility"
+            return 1
+        fi
+    else
+        log_error "  getLicense request failed"
+        check_fail "API: License Compatibility"
         return 1
     fi
 }
@@ -272,16 +317,18 @@ check_media_service_coverart() {
         return 0
     fi
     
-    local http_code
-    http_code=$(curl -sf -o /dev/null -w "%{http_code}" \
-        "http://localhost:8081/internal/coverArt?id=${first_id}&size=200" 2>/dev/null)
-    
-    if [[ "$http_code" == "200" ]]; then
-        log_info "  coverArt returned HTTP 200 for id=${first_id}"
+    local output
+    if output=$(docker compose exec -T media-service wget -qS \
+        --header="X-Subsonic-Username: admin" \
+        --header="X-Subsonic-Client: regression-test" \
+        --header="X-Request-ID: regression-gate" \
+        -O /dev/null \
+        "http://localhost:8081/internal/coverArt?id=${first_id}&size=200" 2>&1); then
+        log_info "  coverArt succeeded for id=${first_id}"
         check_pass "Media Service: Cover Art"
         return 0
     else
-        log_error "  coverArt returned HTTP $http_code"
+        log_error "  coverArt failed: $output"
         check_fail "Media Service: Cover Art"
         return 1
     fi
@@ -298,16 +345,23 @@ check_media_service_range() {
         return 0
     fi
     
-    local http_code
-    http_code=$(curl -sf -o /dev/null -w "%{http_code}" -H "Range: bytes=0-1023" \
-        "http://localhost:8081/internal/stream?id=${first_id}" 2>/dev/null)
-    
-    if [[ "$http_code" == "206" || "$http_code" == "200" ]]; then
-        log_info "  stream returned HTTP $http_code for id=${first_id}"
+    local output
+    if output=$(docker compose exec -T media-service wget -qS \
+        --header="X-Subsonic-Username: admin" \
+        --header="X-Subsonic-Client: regression-test" \
+        --header="X-Request-ID: regression-gate" \
+        --header="Range: bytes=0-1023" \
+        -O /dev/null \
+        "http://localhost:8081/internal/stream?id=${first_id}" 2>&1); then
+        if echo "$output" | grep -q " 206 "; then
+            log_info "  stream returned HTTP 206 for id=${first_id}"
+        else
+            log_info "  stream returned HTTP 200 for id=${first_id}"
+        fi
         check_pass "Media Service: Range Request"
         return 0
     else
-        log_error "  stream returned HTTP $http_code"
+        log_error "  stream request failed: $output"
         check_fail "Media Service: Range Request"
         return 1
     fi
@@ -471,6 +525,7 @@ check_workflow_yaml() {
 }
 
 write_evidence() {
+    CHECKS_RUN=$((CHECKS_PASSED + FAILED))
     mkdir -p "$EVIDENCE_DIR"
     {
         echo "Regression Gate Evidence"
@@ -492,6 +547,7 @@ write_evidence() {
 }
 
 print_summary() {
+    CHECKS_RUN=$((CHECKS_PASSED + FAILED))
     echo ""
     echo "========================================"
     echo "REGRESSION GATE SUMMARY"
@@ -545,6 +601,7 @@ main() {
     case "$mode" in
         api)
             check_api_ping
+            check_api_license
             check_api_auth
             check_api_browse
             check_api_search
@@ -561,6 +618,7 @@ main() {
             check_health_endpoints
             check_database_ready
             check_api_ping
+            check_api_license
             check_api_auth
             check_api_browse
             check_api_search

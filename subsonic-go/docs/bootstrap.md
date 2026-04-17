@@ -154,30 +154,13 @@ kill -TERM <pid>
 ```yaml
 services:
   postgres:
-    image: postgres:15
+    image: postgres:16-alpine
     environment:
       POSTGRES_DB: subsonic
       POSTGRES_USER: subsonic
       POSTGRES_PASSWORD: subsonic
     volumes:
       - postgres_data:/var/lib/postgresql/data
-
-  bootstrap:
-    build:
-      context: .
-      target: builder
-    command: ["./import", "run"]
-    environment:
-      DB_HOST: postgres
-      DB_PORT: 5432
-      DB_NAME: subsonic
-      DB_USER: subsonic
-      DB_PASSWORD: subsonic
-      MEDIA_PATHS: /music
-    volumes:
-      - music_data:/music:ro
-    depends_on:
-      - postgres
 
   core-app:
     build: .
@@ -190,8 +173,7 @@ services:
     volumes:
       - music_data:/music:ro
     depends_on:
-      bootstrap:
-        condition: service_completed_successfully
+      - postgres
 
 volumes:
   postgres_data:
@@ -201,14 +183,11 @@ volumes:
 ### Running with Docker Compose
 
 ```bash
-# First-time setup
-docker compose up bootstrap
-
-# Start services after bootstrap
-docker compose up -d core-app media-service worker
-
-# Full stack (includes bootstrap as dependency)
+# Start the stack
 docker compose up -d
+
+# Bootstrap and scan using the worker image's import binary
+docker compose exec worker /app/import run
 ```
 
 ## Bootstrap Data
@@ -270,10 +249,10 @@ SELECT COUNT(*) FROM media_files WHERE is_present = true;
 curl http://localhost:8080/health
 
 # Media service health
-curl http://localhost:8081/health
+docker compose exec -T media-service wget -qO- http://localhost:8081/health
 
 # Worker health
-curl http://localhost:8082/health
+docker compose exec -T worker wget -qO- http://localhost:8082/health
 ```
 
 ## Troubleshooting

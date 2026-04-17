@@ -7,10 +7,10 @@ This runbook describes the complete procedure for deploying Subsonic Go as a fre
 ```bash
 git clone https://github.com/legend/subsonic.git
 cd subsonic/subsonic-go
-cp config/production.example.yaml config/production.yaml
+cp config/local.example.yaml config/local.yaml
 docker compose up -d
 docker compose logs -f
-./bin/import run
+docker compose exec worker /app/import run
 open http://localhost:8080
 ```
 
@@ -50,10 +50,10 @@ go version
 ```bash
 git clone https://github.com/legend/subsonic.git
 cd subsonic/subsonic-go
-cp config/production.example.yaml config/production.yaml
+cp config/local.example.yaml config/local.yaml
 ```
 
-Edit `config/production.yaml` with your settings:
+Edit `config/local.yaml` or export equivalent environment variables for the checked-in compose flow:
 
 ```bash
 export DB_HOST=postgres
@@ -61,7 +61,7 @@ export DB_NAME=subsonic
 export DB_USER=subsonic
 export DB_PASSWORD=your-secure-password
 export STORAGE_PROVIDER=local
-export MEDIA_PATH_1=/music
+export MEDIA_PATHS=/music
 export SESSION_SECRET=your-32-plus-char-secret
 ```
 
@@ -158,6 +158,8 @@ Bootstrap performs:
 docker compose ps
 curl http://localhost:8080/health
 curl http://localhost:8080/ready
+docker compose exec -T media-service wget -qO- http://localhost:8081/health
+docker compose exec -T worker wget -qO- http://localhost:8082/health
 ```
 
 Expected response:
@@ -169,6 +171,7 @@ Expected response:
 
 ```bash
 curl "http://localhost:8080/rest/ping?v=1.13.0&c=test-client"
+curl "http://localhost:8080/rest/getLicense?u=admin&p=admin&v=1.13.0&c=test-client"
 curl "http://localhost:8080/rest/getMusicFolders?u=admin&p=admin&v=1.13.0&c=test-client"
 ```
 
@@ -181,8 +184,19 @@ open http://localhost:8080
 ### Media Service Verification
 
 ```bash
-curl -I "http://localhost:8081/internal/coverArt?id=1&size=200"
-curl -I -H "Range: bytes=0-1023" "http://localhost:8081/internal/stream?id=1"
+docker compose exec -T media-service wget -qS \
+  --header="X-Subsonic-Username: admin" \
+  --header="X-Subsonic-Client: runbook-check" \
+  --header="X-Request-ID: runbook-check-coverart" \
+  -O /dev/null \
+  "http://localhost:8081/internal/coverArt?id=1&size=200"
+docker compose exec -T media-service wget -qS \
+  --header="X-Subsonic-Username: admin" \
+  --header="X-Subsonic-Client: runbook-check" \
+  --header="X-Request-ID: runbook-check-stream" \
+  --header="Range: bytes=0-1023" \
+  -O /dev/null \
+  "http://localhost:8081/internal/stream?id=1"
 ```
 
 ---
@@ -192,10 +206,10 @@ curl -I -H "Range: bytes=0-1023" "http://localhost:8081/internal/stream?id=1"
 Run the full regression suite:
 
 ```bash
-cd subsonic-go
 go test ./...
 cd web && npm test
 cd ..
+bash ./scripts/regression-gate.sh --quick
 ./scripts/regression-gate.sh
 ```
 
