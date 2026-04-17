@@ -4,6 +4,9 @@ import (
 	"encoding/json"
 	"encoding/xml"
 	"net/http"
+	"reflect"
+	"strings"
+	"unicode"
 )
 
 type Response struct {
@@ -19,11 +22,6 @@ func (Response) IsXMLResponse() {}
 type Error struct {
 	Code    int    `xml:"code,attr"`
 	Message string `xml:"message,attr"`
-}
-
-type jsonError struct {
-	Code    int    `json:"code"`
-	Message string `json:"message"`
 }
 
 const (
@@ -83,27 +81,7 @@ func writeJSONResponse(w http.ResponseWriter, response interface{}) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(http.StatusOK)
 
-	var jsonResp map[string]interface{}
-
-	if resp, ok := response.(Response); ok {
-		inner := map[string]interface{}{
-			"status":  resp.Status,
-			"version": resp.Version,
-		}
-		if resp.Error != nil {
-			inner["error"] = jsonError{
-				Code:    resp.Error.Code,
-				Message: resp.Error.Message,
-			}
-		}
-		jsonResp = map[string]interface{}{
-			"subsonic-response": inner,
-		}
-	} else {
-		jsonResp = map[string]interface{}{
-			"subsonic-response": response,
-		}
-	}
+	jsonResp := buildJSONPayload(response)
 
 	data, err := json.Marshal(jsonResp)
 	if err != nil {
@@ -114,25 +92,15 @@ func writeJSONResponse(w http.ResponseWriter, response interface{}) {
 }
 
 func writeJSONPResponse(w http.ResponseWriter, response interface{}, callback string) {
+	if !isSafeJSONPCallback(callback) {
+		http.Error(w, "invalid JSONP callback", http.StatusBadRequest)
+		return
+	}
+
 	w.Header().Set("Content-Type", "application/javascript; charset=utf-8")
 	w.WriteHeader(http.StatusOK)
 
-	var inner interface{}
-
-	if resp, ok := response.(Response); ok {
-		inner = map[string]interface{}{
-			"status":  resp.Status,
-			"version": resp.Version,
-		}
-		if resp.Error != nil {
-			inner.(map[string]interface{})["error"] = jsonError{
-				Code:    resp.Error.Code,
-				Message: resp.Error.Message,
-			}
-		}
-	} else {
-		inner = response
-	}
+	inner := buildJSONPayload(response)["subsonic-response"]
 
 	data, err := json.Marshal(inner)
 	if err != nil {
@@ -152,4 +120,169 @@ func WriteSuccessResponse(w http.ResponseWriter, r *http.Request) {
 		Version: APIVersion,
 	}
 	WriteXMLResponse(w, r, response)
+}
+
+var xmlNameType = reflect.TypeOf(xml.Name{})
+
+func buildJSONPayload(response interface{}) map[string]interface{} {
+	return map[string]interface{}{
+		"subsonic-response": convertXMLTaggedValue(reflect.ValueOf(response)),
+	}
+}
+
+func convertXMLTaggedValue(v reflect.Value) interface{} {
+	if !v.IsValid() {
+		return nil
+	}
+
+	for v.Kind() == reflect.Interface || v.Kind() == reflect.Pointer {
+		if v.IsNil() {
+			return nil
+		}
+		v = v.Elem()
+	}
+
+	switch v.Kind() {
+	case reflect.Struct:
+		return convertXMLTaggedStruct(v)
+	case reflect.Slice, reflect.Array:
+		items := make([]interface{}, 0, v.Len())
+		for i := 0; i < v.Len(); i++ {
+			items = append(items, convertXMLTaggedValue(v.Index(i)))
+		}
+		return items
+	case reflect.Bool:
+		return v.Bool()
+	case reflect.String:
+		return v.String()
+	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
+		return v.Int()
+	case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64, reflect.Uintptr:
+		return v.Uint()
+	case reflect.Float32, reflect.Float64:
+		return v.Float()
+	case reflect.Map:
+		return v.Interface()
+	default:
+		return v.Interface()
+	}
+}
+
+func convertXMLTaggedStruct(v reflect.Value) map[string]interface{} {
+	t := v.Type()
+	result := make(map[string]interface{})
+
+	for i := 0; i < t.NumField(); i++ {
+		field := t.Field(i)
+		if !field.IsExported() {
+			continue
+		}
+
+		fieldValue := v.Field(i)
+		if field.Type == xmlNameType {
+			continue
+		}
+
+		name, opts := parseXMLTag(field.Tag.Get("xml"))
+		if name == "-" || name == "xmlns" {
+			continue
+		}
+
+		converted := convertXMLTaggedValue(fieldValue)
+		if opts["chardata"] {
+			if converted == nil && opts["omitempty"] {
+				continue
+			}
+			result["value"] = converted
+			continue
+		}
+
+		if field.Anonymous {
+			if embeddedMap, ok := converted.(map[string]interface{}); ok {
+				for key, value := range embeddedMap {
+					result[key] = value
+				}
+			}
+			continue
+		}
+
+		if opts["omitempty"] && isEmptyValue(fieldValue) {
+			continue
+		}
+		if converted == nil && opts["omitempty"] {
+			continue
+		}
+
+		if name == "" {
+			name = field.Name
+		}
+		result[name] = converted
+	}
+
+	return result
+}
+
+func parseXMLTag(tag string) (string, map[string]bool) {
+	parts := strings.Split(tag, ",")
+	name := ""
+	if len(parts) > 0 {
+		name = parts[0]
+	}
+	opts := make(map[string]bool, len(parts))
+	for _, part := range parts[1:] {
+		opts[part] = true
+	}
+	return name, opts
+}
+
+func isEmptyValue(v reflect.Value) bool {
+	for v.Kind() == reflect.Interface || v.Kind() == reflect.Pointer {
+		if v.IsNil() {
+			return true
+		}
+		v = v.Elem()
+	}
+
+	switch v.Kind() {
+	case reflect.Array, reflect.Map, reflect.Slice, reflect.String:
+		return v.Len() == 0
+	case reflect.Bool:
+		return !v.Bool()
+	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
+		return v.Int() == 0
+	case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64, reflect.Uintptr:
+		return v.Uint() == 0
+	case reflect.Float32, reflect.Float64:
+		return v.Float() == 0
+	case reflect.Struct:
+		return false
+	default:
+		return false
+	}
+}
+
+func isSafeJSONPCallback(callback string) bool {
+	if callback == "" {
+		return false
+	}
+
+	parts := strings.Split(callback, ".")
+	for _, part := range parts {
+		if part == "" {
+			return false
+		}
+		for i, r := range part {
+			if i == 0 {
+				if r != '_' && r != '$' && !unicode.IsLetter(r) {
+					return false
+				}
+				continue
+			}
+			if r != '_' && r != '$' && !unicode.IsLetter(r) && !unicode.IsDigit(r) {
+				return false
+			}
+		}
+	}
+
+	return true
 }

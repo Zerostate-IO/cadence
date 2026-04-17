@@ -6,6 +6,8 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+
+	coreresponse "github.com/legend/subsonic-go/internal/coreapi/response"
 )
 
 func TestWriteError_XML(t *testing.T) {
@@ -83,6 +85,21 @@ func TestWriteError_JSONP(t *testing.T) {
 	}
 	if !strings.Contains(body, `"code":20`) {
 		t.Errorf("expected error code 20 in JSONP response, got: %s", body)
+	}
+}
+
+func TestWriteError_JSONP_InvalidCallback(t *testing.T) {
+	req := httptest.NewRequest("GET", "/rest/ping.view?u=test&p=pass&v=1.13.0&c=test&f=jsonp&callback=alert(1)", nil)
+	rec := httptest.NewRecorder()
+
+	WriteError(rec, req, ErrClientTooOld)
+
+	if rec.Code != http.StatusBadRequest {
+		t.Fatalf("expected status 400, got %d", rec.Code)
+	}
+
+	if !strings.Contains(strings.ToLower(rec.Body.String()), "invalid jsonp callback") {
+		t.Fatalf("expected invalid callback error, got: %s", rec.Body.String())
 	}
 }
 
@@ -193,6 +210,98 @@ func TestWriteJSONResponse_ValidJSON(t *testing.T) {
 	}
 	if !strings.Contains(body, `"error"`) {
 		t.Errorf("expected error element in JSON, got: %s", body)
+	}
+}
+
+func TestWriteJSONResponse_UsesXMLTagsForNestedResponses(t *testing.T) {
+	rec := httptest.NewRecorder()
+	req := httptest.NewRequest("GET", "/rest/getMusicFolders.view?f=json", nil)
+
+	response := coreresponse.MusicFoldersResponse{
+		BaseResponse: coreresponse.NewSuccessResponse(),
+		MusicFolders: &coreresponse.MusicFolders{
+			Folders: []coreresponse.MusicFolder{{ID: "1", Name: "music"}},
+		},
+	}
+
+	WriteXMLResponse(rec, req, response)
+
+	body := rec.Body.String()
+	if !strings.Contains(body, `"musicFolders"`) {
+		t.Fatalf("expected musicFolders key in JSON response, got: %s", body)
+	}
+	if !strings.Contains(body, `"musicFolder"`) {
+		t.Fatalf("expected musicFolder key in JSON response, got: %s", body)
+	}
+	if !strings.Contains(body, `"id":"1"`) {
+		t.Fatalf("expected id attribute in JSON response, got: %s", body)
+	}
+	if !strings.Contains(body, `"name":"music"`) {
+		t.Fatalf("expected name attribute in JSON response, got: %s", body)
+	}
+	if strings.Contains(body, `"MusicFolders"`) || strings.Contains(body, `"Folders"`) {
+		t.Fatalf("expected XML-tag-derived JSON keys, got Go field names: %s", body)
+	}
+	if strings.Contains(body, `"xmlns"`) {
+		t.Fatalf("expected xmlns to be omitted from JSON response, got: %s", body)
+	}
+}
+
+func TestWriteJSONResponse_UsesValueForGenreChardata(t *testing.T) {
+	rec := httptest.NewRecorder()
+	req := httptest.NewRequest("GET", "/rest/getGenres.view?f=json", nil)
+
+	response := coreresponse.GenresResponse{
+		BaseResponse: coreresponse.NewSuccessResponse(),
+		Genres: &coreresponse.Genres{
+			Genre: []coreresponse.Genre{{Content: "Rock", AlbumCount: 42, SongCount: 500}},
+		},
+	}
+
+	WriteXMLResponse(rec, req, response)
+
+	body := rec.Body.String()
+	if !strings.Contains(body, `"genre"`) {
+		t.Fatalf("expected genre key in JSON response, got: %s", body)
+	}
+	if !strings.Contains(body, `"value":"Rock"`) {
+		t.Fatalf("expected value field for genre chardata, got: %s", body)
+	}
+	if !strings.Contains(body, `"albumCount":42`) || !strings.Contains(body, `"songCount":500`) {
+		t.Fatalf("expected genre counts in JSON response, got: %s", body)
+	}
+	if strings.Contains(body, `"Content"`) {
+		t.Fatalf("expected chardata to avoid Go field names, got: %s", body)
+	}
+}
+
+func TestWriteJSONResponse_UsesValueForLyricsChardata(t *testing.T) {
+	rec := httptest.NewRecorder()
+	req := httptest.NewRequest("GET", "/rest/getLyrics.view?f=json", nil)
+
+	response := coreresponse.LyricsResponse{
+		BaseResponse: coreresponse.NewSuccessResponse(),
+		Lyrics: &coreresponse.Lyrics{
+			Artist: "ABBA",
+			Title:  "Dancing Queen",
+			Value:  "Friday night and the lights are low",
+		},
+	}
+
+	WriteXMLResponse(rec, req, response)
+
+	body := rec.Body.String()
+	if !strings.Contains(body, `"lyrics"`) {
+		t.Fatalf("expected lyrics key in JSON response, got: %s", body)
+	}
+	if !strings.Contains(body, `"artist":"ABBA"`) || !strings.Contains(body, `"title":"Dancing Queen"`) {
+		t.Fatalf("expected lyrics metadata in JSON response, got: %s", body)
+	}
+	if !strings.Contains(body, `"value":"Friday night and the lights are low"`) {
+		t.Fatalf("expected value field for lyrics chardata, got: %s", body)
+	}
+	if strings.Contains(body, `"Value"`) {
+		t.Fatalf("expected chardata to avoid Go field names, got: %s", body)
 	}
 }
 

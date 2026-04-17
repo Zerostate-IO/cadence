@@ -523,3 +523,95 @@ type Lyrics struct {
 	Title  string `xml:"title,omitempty"`
 	Value  string `xml:",chardata"`
 }
+
+// AudiobookSeriesResponse represents a getAudiobookSeries response.
+type AudiobookSeriesResponse struct {
+	BaseResponse
+	Series *AudiobookSeriesList `xml:"audiobookSeriesList"`
+}
+
+// AudiobookSeriesList contains a list of audiobook series.
+type AudiobookSeriesList struct {
+	Series []AudiobookSeriesEntry `xml:"audiobookSeries"`
+}
+
+// AudiobookSeriesEntry represents a single audiobook series.
+type AudiobookSeriesEntry struct {
+	ID          string `xml:"id,attr"`
+	Name        string `xml:"name,attr"`
+	BookCount   int    `xml:"bookCount,attr,omitempty"`
+	Description string `xml:"description,attr,omitempty"`
+}
+
+// AudiobooksResponse represents a getAudiobooks response.
+type AudiobooksResponse struct {
+	BaseResponse
+	Audiobooks *AudiobookList `xml:"audiobooks"`
+}
+
+// AudiobookList contains a list of audiobooks.
+type AudiobookList struct {
+	Books []AudiobookEntry `xml:"audiobook"`
+}
+
+// AudiobookEntry represents a single audiobook in browse responses.
+type AudiobookEntry struct {
+	ID             string `xml:"id,attr"`
+	Title          string `xml:"title,attr"`
+	Author         string `xml:"author,attr,omitempty"`
+	Narrator       string `xml:"narrator,attr,omitempty"`
+	SeriesID       string `xml:"seriesId,attr,omitempty"`
+	SeriesName     string `xml:"seriesName,attr,omitempty"`
+	SeriesPosition string `xml:"seriesPosition,attr,omitempty"`
+	CoverArt       string `xml:"coverArt,attr,omitempty"`
+	Duration       int    `xml:"duration,attr,omitempty"`
+	ChapterCount   int    `xml:"chapterCount,attr,omitempty"`
+	Year           int    `xml:"year,attr,omitempty"`
+	Genre          string `xml:"genre,attr,omitempty"`
+}
+
+// AudiobookResponse represents a getAudiobook response with chapters.
+type AudiobookResponse struct {
+	BaseResponse
+	Audiobook *AudiobookDetail `xml:"audiobook"`
+}
+
+// AudiobookDetail represents a full audiobook with chapters.
+type AudiobookDetail struct {
+	AudiobookEntry
+	Chapters []AudiobookChapterEntry `xml:"chapter,omitempty"`
+}
+
+// AudiobookChapterEntry represents a single chapter in an audiobook.
+type AudiobookChapterEntry struct {
+	ID            string `xml:"id,attr"`
+	ChapterNumber int    `xml:"chapterNumber,attr"`
+	Title         string `xml:"title,attr,omitempty"`
+	Duration      int64  `xml:"duration,attr,omitempty"`
+}
+
+// AudiobookProgressResponse represents a getAudiobookProgress response.
+type AudiobookProgressResponse struct {
+	BaseResponse
+	Progress *AudiobookProgressEntry `xml:"audiobookProgress,omitempty"`
+}
+
+// AudiobookProgressListResponse represents a getAllAudiobookProgress response.
+type AudiobookProgressListResponse struct {
+	BaseResponse
+	ProgressList *AudiobookProgressList `xml:"audiobookProgressList"`
+}
+
+// AudiobookProgressList contains a list of audiobook progress entries.
+type AudiobookProgressList struct {
+	Entries []AudiobookProgressEntry `xml:"audiobookProgress"`
+}
+
+// AudiobookProgressEntry represents a user's progress on an audiobook.
+type AudiobookProgressEntry struct {
+	AudiobookID    string `xml:"audiobookId,attr"`
+	CurrentChapter string `xml:"currentChapterId,attr,omitempty"`
+	Position       int64  `xml:"position,attr,omitempty"`
+	IsFinished     bool   `xml:"isFinished,attr,omitempty"`
+	LastPlayedAt   string `xml:"lastPlayedAt,attr,omitempty"`
+}

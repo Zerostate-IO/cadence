@@ -22,6 +22,7 @@ import (
 	"github.com/legend/subsonic-go/internal/coreapi/search"
 	"github.com/legend/subsonic-go/internal/coreapi/system"
 	"github.com/legend/subsonic-go/internal/db"
+	"github.com/legend/subsonic-go/internal/harmonia"
 	"github.com/legend/subsonic-go/internal/ids"
 	"github.com/legend/subsonic-go/internal/repo"
 	"github.com/legend/subsonic-go/internal/websession"
@@ -267,14 +268,27 @@ func main() {
 	stopCleanup := websession.CleanupTicker(sessionStore, 10*time.Minute)
 	defer func() { close(stopCleanup) }()
 
+	var harmoniaService *harmonia.Service
+	if cfg.Harmonia.Enabled {
+		harmoniaService = harmonia.NewService(cfg.Harmonia)
+		harmoniaService.StartHealthCheck(ctx)
+		defer harmoniaService.Stop()
+		harmoniaHandler := harmonia.NewHandler(harmoniaService)
+		harmoniaHandler.RegisterRoutes(mux)
+		log.Printf("harmonia integration enabled: base_url=%s", cfg.Harmonia.BaseURL)
+	} else {
+		log.Printf("harmonia integration disabled")
+	}
+
 	restAuth := auth.Middleware(auth.MiddlewareConfig{
 		UserLookup: &apiUserLookup{userRepo: userRepo},
+		SkipAuth: map[string]bool{
+			"ping": true,
+		},
 	})
 
 	restMux := http.NewServeMux()
-
-	restMux.HandleFunc("/rest/ping", systemHandler.Ping)
-	restMux.HandleFunc("/rest/ping.view", systemHandler.Ping)
+	registerSystemRoutes(restMux, systemHandler)
 
 	restMux.HandleFunc("/rest/getMusicFolders", browseHandler.GetMusicFolders)
 	restMux.HandleFunc("/rest/getMusicFolders.view", browseHandler.GetMusicFolders)
@@ -400,4 +414,11 @@ func main() {
 	if err := http.ListenAndServe(addr, handler); err != nil {
 		log.Fatalf("server failed: %v", err)
 	}
+}
+
+func registerSystemRoutes(mux *http.ServeMux, systemHandler *system.Handler) {
+	mux.HandleFunc("/rest/ping", systemHandler.Ping)
+	mux.HandleFunc("/rest/ping.view", systemHandler.Ping)
+	mux.HandleFunc("/rest/getLicense", systemHandler.GetLicense)
+	mux.HandleFunc("/rest/getLicense.view", systemHandler.GetLicense)
 }
