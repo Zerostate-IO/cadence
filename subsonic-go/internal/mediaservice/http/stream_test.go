@@ -46,7 +46,7 @@ func TestStreamHandler_MissingID(t *testing.T) {
 	rec := httptest.NewRecorder()
 
 	// Wrap with auth middleware
-	authctx.Middleware(handler).ServeHTTP(rec, req)
+	wrapInternalAuth(handler).ServeHTTP(rec, req)
 
 	if rec.Code != http.StatusBadRequest {
 		t.Errorf("expected status %d, got %d", http.StatusBadRequest, rec.Code)
@@ -61,7 +61,7 @@ func TestStreamHandler_InvalidID(t *testing.T) {
 	req.Header.Set(authCtxHeaders["username"], "testuser")
 	rec := httptest.NewRecorder()
 
-	authctx.Middleware(handler).ServeHTTP(rec, req)
+	wrapInternalAuth(handler).ServeHTTP(rec, req)
 
 	if rec.Code != http.StatusBadRequest {
 		t.Errorf("expected status %d, got %d", http.StatusBadRequest, rec.Code)
@@ -76,7 +76,7 @@ func TestStreamHandler_MediaNotFound(t *testing.T) {
 	req.Header.Set(authCtxHeaders["username"], "testuser")
 	rec := httptest.NewRecorder()
 
-	authctx.Middleware(handler).ServeHTTP(rec, req)
+	wrapInternalAuth(handler).ServeHTTP(rec, req)
 
 	if rec.Code != http.StatusNotFound {
 		t.Errorf("expected status %d, got %d", http.StatusNotFound, rec.Code)
@@ -97,7 +97,7 @@ func TestStreamHandler_MediaFileNotFound(t *testing.T) {
 	req.Header.Set(authCtxHeaders["username"], "testuser")
 	rec := httptest.NewRecorder()
 
-	authctx.Middleware(handler).ServeHTTP(rec, req)
+	wrapInternalAuth(handler).ServeHTTP(rec, req)
 
 	if rec.Code != http.StatusNotFound {
 		t.Errorf("expected status %d, got %d", http.StatusNotFound, rec.Code)
@@ -127,7 +127,7 @@ func TestStreamHandler_FullFile(t *testing.T) {
 	req.Header.Set(authCtxHeaders["username"], "testuser")
 	rec := httptest.NewRecorder()
 
-	authctx.Middleware(handler).ServeHTTP(rec, req)
+	wrapInternalAuth(handler).ServeHTTP(rec, req)
 
 	if rec.Code != http.StatusOK {
 		t.Errorf("expected status %d, got %d", http.StatusOK, rec.Code)
@@ -172,7 +172,7 @@ func TestStreamHandler_RangeRequest(t *testing.T) {
 	req.Header.Set(authCtxHeaders["username"], "testuser")
 	rec := httptest.NewRecorder()
 
-	authctx.Middleware(handler).ServeHTTP(rec, req)
+	wrapInternalAuth(handler).ServeHTTP(rec, req)
 
 	if rec.Code != http.StatusPartialContent {
 		t.Errorf("expected status %d (Partial Content), got %d", http.StatusPartialContent, rec.Code)
@@ -220,7 +220,7 @@ func TestStreamHandler_RangeRequest_OpenEnded(t *testing.T) {
 	req.Header.Set(authCtxHeaders["username"], "testuser")
 	rec := httptest.NewRecorder()
 
-	authctx.Middleware(handler).ServeHTTP(rec, req)
+	wrapInternalAuth(handler).ServeHTTP(rec, req)
 
 	if rec.Code != http.StatusPartialContent {
 		t.Errorf("expected status %d (Partial Content), got %d", http.StatusPartialContent, rec.Code)
@@ -262,7 +262,7 @@ func TestStreamHandler_RangeRequest_Suffix(t *testing.T) {
 	req.Header.Set(authCtxHeaders["username"], "testuser")
 	rec := httptest.NewRecorder()
 
-	authctx.Middleware(handler).ServeHTTP(rec, req)
+	wrapInternalAuth(handler).ServeHTTP(rec, req)
 
 	if rec.Code != http.StatusPartialContent {
 		t.Errorf("expected status %d (Partial Content), got %d", http.StatusPartialContent, rec.Code)
@@ -300,7 +300,7 @@ func TestStreamHandler_HeadRequest(t *testing.T) {
 	req.Header.Set(authCtxHeaders["username"], "testuser")
 	rec := httptest.NewRecorder()
 
-	authctx.Middleware(handler).ServeHTTP(rec, req)
+	wrapInternalAuth(handler).ServeHTTP(rec, req)
 
 	if rec.Code != http.StatusOK {
 		t.Errorf("expected status %d, got %d", http.StatusOK, rec.Code)
@@ -336,7 +336,7 @@ func TestStreamHandler_HeadRequest_WithRange(t *testing.T) {
 	req.Header.Set(authCtxHeaders["username"], "testuser")
 	rec := httptest.NewRecorder()
 
-	authctx.Middleware(handler).ServeHTTP(rec, req)
+	wrapInternalAuth(handler).ServeHTTP(rec, req)
 
 	if rec.Code != http.StatusPartialContent {
 		t.Errorf("expected status %d (Partial Content), got %d", http.StatusPartialContent, rec.Code)
@@ -363,7 +363,7 @@ func TestStreamHandler_MethodNotAllowed(t *testing.T) {
 	req.Header.Set(authCtxHeaders["username"], "testuser")
 	rec := httptest.NewRecorder()
 
-	authctx.Middleware(handler).ServeHTTP(rec, req)
+	wrapInternalAuth(handler).ServeHTTP(rec, req)
 
 	if rec.Code != http.StatusMethodNotAllowed {
 		t.Errorf("expected status %d, got %d", http.StatusMethodNotAllowed, rec.Code)
@@ -392,7 +392,7 @@ func TestDownloadHandler_FullFile(t *testing.T) {
 	req.Header.Set(authCtxHeaders["username"], "testuser")
 	rec := httptest.NewRecorder()
 
-	authctx.Middleware(handler).ServeHTTP(rec, req)
+	wrapInternalAuth(handler).ServeHTTP(rec, req)
 
 	if rec.Code != http.StatusOK {
 		t.Errorf("expected status %d, got %d", http.StatusOK, rec.Code)
@@ -419,10 +419,38 @@ func TestDownloadHandler_MediaNotFound(t *testing.T) {
 	req.Header.Set(authCtxHeaders["username"], "testuser")
 	rec := httptest.NewRecorder()
 
-	authctx.Middleware(handler).ServeHTTP(rec, req)
+	wrapInternalAuth(handler).ServeHTTP(rec, req)
 
 	if rec.Code != http.StatusNotFound {
 		t.Errorf("expected status %d, got %d", http.StatusNotFound, rec.Code)
+	}
+}
+
+func TestStreamHandler_RequiresInternalAuth(t *testing.T) {
+	lookup := &mockMediaLookup{}
+	handler := NewStreamHandler(lookup)
+
+	req := httptest.NewRequest(http.MethodGet, "/internal/stream?id=123", nil)
+	rec := httptest.NewRecorder()
+
+	wrapInternalAuth(handler).ServeHTTP(rec, req)
+
+	if rec.Code != http.StatusUnauthorized {
+		t.Fatalf("expected status %d, got %d", http.StatusUnauthorized, rec.Code)
+	}
+}
+
+func TestDownloadHandler_RequiresInternalAuth(t *testing.T) {
+	lookup := &mockMediaLookup{}
+	handler := NewDownloadHandler(lookup)
+
+	req := httptest.NewRequest(http.MethodGet, "/internal/download?id=123", nil)
+	rec := httptest.NewRecorder()
+
+	wrapInternalAuth(handler).ServeHTTP(rec, req)
+
+	if rec.Code != http.StatusUnauthorized {
+		t.Fatalf("expected status %d, got %d", http.StatusUnauthorized, rec.Code)
 	}
 }
 

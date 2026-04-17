@@ -257,6 +257,10 @@ func writeJSONError(w http.ResponseWriter, status int, code int, message string)
 }
 
 func RegisterStreamHandlers(mux *http.ServeMux, lookup MediaLookup) {
-	mux.Handle("/internal/stream", authctx.Middleware(NewStreamHandler(lookup)))
-	mux.Handle("/internal/download", authctx.Middleware(NewDownloadHandler(lookup)))
+	mux.Handle("/internal/stream", authctx.RequireAuth(
+		authctx.Middleware(NewStreamHandler(lookup)),
+	))
+	mux.Handle("/internal/download", authctx.RequireAuth(
+		authctx.Middleware(NewDownloadHandler(lookup)),
+	))
 }

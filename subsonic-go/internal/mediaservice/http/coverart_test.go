@@ -2,6 +2,7 @@ package http
 
 import (
 	"errors"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -12,6 +13,10 @@ import (
 	"github.com/legend/subsonic-go/internal/contracts"
 	"github.com/legend/subsonic-go/internal/mediaservice/authctx"
 )
+
+func wrapInternalAuth(handler http.Handler) http.Handler {
+	return authctx.RequireAuth(authctx.Middleware(handler))
+}
 
 // mockCoverArtLookup implements CoverArtLookup for testing
 type mockCoverArtLookup struct {
@@ -86,7 +91,7 @@ func TestCoverArtHandler_MissingID(t *testing.T) {
 	req.Header.Set(authCtxHeaders["username"], "testuser")
 	rec := httptest.NewRecorder()
 
-	authctx.Middleware(handler).ServeHTTP(rec, req)
+	wrapInternalAuth(handler).ServeHTTP(rec, req)
 
 	if rec.Code != http.StatusBadRequest {
 		t.Errorf("expected status %d, got %d", http.StatusBadRequest, rec.Code)
@@ -101,7 +106,7 @@ func TestCoverArtHandler_InvalidID(t *testing.T) {
 	req.Header.Set(authCtxHeaders["username"], "testuser")
 	rec := httptest.NewRecorder()
 
-	authctx.Middleware(handler).ServeHTTP(rec, req)
+	wrapInternalAuth(handler).ServeHTTP(rec, req)
 
 	if rec.Code != http.StatusBadRequest {
 		t.Errorf("expected status %d, got %d", http.StatusBadRequest, rec.Code)
@@ -116,7 +121,7 @@ func TestCoverArtHandler_MediaNotFound(t *testing.T) {
 	req.Header.Set(authCtxHeaders["username"], "testuser")
 	rec := httptest.NewRecorder()
 
-	authctx.Middleware(handler).ServeHTTP(rec, req)
+	wrapInternalAuth(handler).ServeHTTP(rec, req)
 
 	if rec.Code != http.StatusNotFound {
 		t.Errorf("expected status %d, got %d", http.StatusNotFound, rec.Code)
@@ -131,7 +136,7 @@ func TestCoverArtHandler_EntityNotFound(t *testing.T) {
 	req.Header.Set(authCtxHeaders["username"], "testuser")
 	rec := httptest.NewRecorder()
 
-	authctx.Middleware(handler).ServeHTTP(rec, req)
+	wrapInternalAuth(handler).ServeHTTP(rec, req)
 
 	if rec.Code != http.StatusNotFound {
 		t.Errorf("expected status %d, got %d", http.StatusNotFound, rec.Code)
@@ -151,7 +156,7 @@ func TestCoverArtHandler_MissingCoverArt_ReturnsPlaceholder(t *testing.T) {
 	req.Header.Set(authCtxHeaders["username"], "testuser")
 	rec := httptest.NewRecorder()
 
-	authctx.Middleware(handler).ServeHTTP(rec, req)
+	wrapInternalAuth(handler).ServeHTTP(rec, req)
 
 	// Should return placeholder with 200 status
 	if rec.Code != http.StatusOK {
@@ -184,7 +189,7 @@ func TestCoverArtHandler_EntityMissingCoverArt_ReturnsPlaceholder(t *testing.T) 
 	req.Header.Set(authCtxHeaders["username"], "testuser")
 	rec := httptest.NewRecorder()
 
-	authctx.Middleware(handler).ServeHTTP(rec, req)
+	wrapInternalAuth(handler).ServeHTTP(rec, req)
 
 	// Should return placeholder with 200 status
 	if rec.Code != http.StatusOK {
@@ -211,7 +216,7 @@ func TestCoverArtHandler_CoverArtFileNotFound_ReturnsPlaceholder(t *testing.T) {
 	req.Header.Set(authCtxHeaders["username"], "testuser")
 	rec := httptest.NewRecorder()
 
-	authctx.Middleware(handler).ServeHTTP(rec, req)
+	wrapInternalAuth(handler).ServeHTTP(rec, req)
 
 	// Should return placeholder with 200 status
 	if rec.Code != http.StatusOK {
@@ -240,7 +245,7 @@ func TestCoverArtHandler_ExistingCoverArt(t *testing.T) {
 	req.Header.Set(authCtxHeaders["username"], "testuser")
 	rec := httptest.NewRecorder()
 
-	authctx.Middleware(handler).ServeHTTP(rec, req)
+	wrapInternalAuth(handler).ServeHTTP(rec, req)
 
 	if rec.Code != http.StatusOK {
 		t.Errorf("expected status %d, got %d", http.StatusOK, rec.Code)
@@ -275,7 +280,7 @@ func TestCoverArtHandler_HeadRequest(t *testing.T) {
 	req.Header.Set(authCtxHeaders["username"], "testuser")
 	rec := httptest.NewRecorder()
 
-	authctx.Middleware(handler).ServeHTTP(rec, req)
+	wrapInternalAuth(handler).ServeHTTP(rec, req)
 
 	if rec.Code != http.StatusOK {
 		t.Errorf("expected status %d, got %d", http.StatusOK, rec.Code)
@@ -306,7 +311,7 @@ func TestCoverArtHandler_HeadRequest_MissingCoverArt(t *testing.T) {
 	req.Header.Set(authCtxHeaders["username"], "testuser")
 	rec := httptest.NewRecorder()
 
-	authctx.Middleware(handler).ServeHTTP(rec, req)
+	wrapInternalAuth(handler).ServeHTTP(rec, req)
 
 	if rec.Code != http.StatusOK {
 		t.Errorf("expected status %d, got %d", http.StatusOK, rec.Code)
@@ -340,7 +345,7 @@ func TestCoverArtHandler_WithSize(t *testing.T) {
 	req.Header.Set(authCtxHeaders["username"], "testuser")
 	rec := httptest.NewRecorder()
 
-	authctx.Middleware(handler).ServeHTTP(rec, req)
+	wrapInternalAuth(handler).ServeHTTP(rec, req)
 
 	if rec.Code != http.StatusOK {
 		t.Errorf("expected status %d, got %d", http.StatusOK, rec.Code)
@@ -361,9 +366,28 @@ func TestCoverArtHandler_MethodNotAllowed(t *testing.T) {
 	req.Header.Set(authCtxHeaders["username"], "testuser")
 	rec := httptest.NewRecorder()
 
-	authctx.Middleware(handler).ServeHTTP(rec, req)
+	wrapInternalAuth(handler).ServeHTTP(rec, req)
 
 	if rec.Code != http.StatusMethodNotAllowed {
 		t.Errorf("expected status %d, got %d", http.StatusMethodNotAllowed, rec.Code)
+	}
+}
+
+func TestCoverArtHandler_RequiresInternalAuth(t *testing.T) {
+	lookup := &mockCoverArtLookup{}
+	handler := NewCoverArtHandler(lookup)
+
+	req := httptest.NewRequest(http.MethodGet, "/internal/coverArt?id=123", nil)
+	rec := httptest.NewRecorder()
+
+	wrapInternalAuth(handler).ServeHTTP(rec, req)
+
+	if rec.Code != http.StatusUnauthorized {
+		t.Fatalf("expected status %d, got %d", http.StatusUnauthorized, rec.Code)
+	}
+
+	body, _ := io.ReadAll(rec.Body)
+	if !strings.Contains(string(body), "missing internal auth context") {
+		t.Fatalf("expected missing auth error, got: %s", string(body))
 	}
 }

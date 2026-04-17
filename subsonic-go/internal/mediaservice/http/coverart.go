@@ -241,5 +241,7 @@ func detectImageMimeType(path string) string {
 }
 
 func RegisterCoverArtHandler(mux *http.ServeMux, lookup CoverArtLookup) {
-	mux.Handle("/internal/coverArt", authctx.Middleware(NewCoverArtHandler(lookup)))
+	mux.Handle("/internal/coverArt", authctx.RequireAuth(
+		authctx.Middleware(NewCoverArtHandler(lookup)),
+	))
 }
