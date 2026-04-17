@@ -28,7 +28,7 @@ func newScanner(pool *pgxpool.Pool, folder mediaFolder) *scanner {
 		pool:      pool,
 		folder:    folder,
 		scanTime:  time.Now(),
-		mediaType: &defaultMediaTypeDetector{},
+		mediaType: &defaultMediaTypeDetector{AudiobookClassifier: newAudiobookFolderClassifier(nil)},
 	}
 }
 
@@ -230,10 +230,11 @@ func (s *scanner) findCoverArt(dirPath string) *string {
 type MediaType string
 
 const (
-	MediaTypeMusic   MediaType = "music"
-	MediaTypeVideo   MediaType = "video"
-	MediaTypeAudio   MediaType = "audio" // Non-music audio (podcast, audiobook, etc.)
-	MediaTypeUnknown MediaType = "unknown"
+	MediaTypeMusic     MediaType = "music"
+	MediaTypeVideo     MediaType = "video"
+	MediaTypeAudio     MediaType = "audio"
+	MediaTypeAudiobook MediaType = "audiobook"
+	MediaTypeUnknown   MediaType = "unknown"
 )
 
 // mediaTypeDetector determines the media type of a file.
@@ -255,30 +256,104 @@ type FileMetadata struct {
 	BitRate           *int
 	DurationSeconds   *int
 	IsVariableBitRate bool
+	// Audiobook-specific fields
+	Narrator       *string
+	Author         *string
+	SeriesName     *string
+	SeriesPosition *string
+	Chapters       []ChapterEntry
+}
+
+// ChapterEntry represents a single chapter within an audiobook file.
+type ChapterEntry struct {
+	Title          string
+	StartMillis    int64
+	DurationMillis int64
 }
 
 // defaultMediaTypeDetector implements media type detection.
-type defaultMediaTypeDetector struct{}
+type defaultMediaTypeDetector struct {
+	AudiobookClassifier audiobookFolderClassifier
+}
+
+type audiobookFolderClassifier interface {
+	IsAudiobookFolder(dirPath string) bool
+}
+
+type fileExistsFunc func(path string) bool
+
+type defaultAudiobookFolderClassifier struct {
+	cache      map[string]bool
+	fileExists fileExistsFunc
+}
+
+var audiobookMarkerFiles = []string{
+	"audiobook.json",
+	"metadata.opf",
+	"book.nfo",
+	"audiobook.nfo",
+}
+
+func newAudiobookFolderClassifier(fe fileExistsFunc) *defaultAudiobookFolderClassifier {
+	if fe == nil {
+		fe = func(path string) bool {
+			_, err := os.Stat(path)
+			return err == nil
+		}
+	}
+	return &defaultAudiobookFolderClassifier{
+		cache:      make(map[string]bool),
+		fileExists: fe,
+	}
+}
+
+func (c *defaultAudiobookFolderClassifier) IsAudiobookFolder(dirPath string) bool {
+	if result, ok := c.cache[dirPath]; ok {
+		return result
+	}
+	result := false
+	for _, marker := range audiobookMarkerFiles {
+		if c.fileExists(filepath.Join(dirPath, marker)) {
+			result = true
+			break
+		}
+	}
+	c.cache[dirPath] = result
+	return result
+}
+
+var multiFileAudiobookExts = map[string]bool{
+	".mp3":  true,
+	".flac": true,
+}
 
 // Detect determines the media type based on file extension.
 func (d *defaultMediaTypeDetector) Detect(path string, info os.FileInfo) MediaType {
 	if info.IsDir() {
-		return MediaTypeUnknown // Directories don't have a media type
+		return MediaTypeUnknown
 	}
 
 	ext := strings.ToLower(filepath.Ext(path))
 
-	// Music formats
+	if ext == ".m4b" {
+		return MediaTypeAudiobook
+	}
+
 	musicExts := map[string]bool{
 		".mp3": true, ".flac": true, ".ogg": true, ".m4a": true,
 		".aac": true, ".wma": true, ".ape": true, ".wav": true,
-		".alac": true, ".opus": true, ".aiff": true, ".m4b": true,
+		".alac": true, ".opus": true, ".aiff": true,
 	}
 	if musicExts[ext] {
+		if multiFileAudiobookExts[ext] && d.AudiobookClassifier != nil {
+			dir := filepath.Dir(path)
+			if dir != "." && d.AudiobookClassifier.IsAudiobookFolder(dir) {
+				return MediaTypeAudiobook
+			}
+		}
 		return MediaTypeMusic
 	}
 
-	// Video formats
 	videoExts := map[string]bool{
 		".mp4": true, ".mkv": true, ".avi": true, ".mov": true,
 		".wmv": true, ".flv": true, ".webm": true, ".m4v": true,
@@ -288,9 +363,8 @@ func (d *defaultMediaTypeDetector) Detect(path string, info os.FileInfo) MediaTy
 		return MediaTypeVideo
 	}
 
-	// Audio formats (non-music)
 	audioExts := map[string]bool{
-		".aax": true, // Audible audiobook
+		".aax": true,
 	}
 	if audioExts[ext] {
 		return MediaTypeAudio
