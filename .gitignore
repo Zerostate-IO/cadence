@@ -10,3 +10,4 @@ subsonic-main/.classpath
 subsonic-main/.project
 subsonic-main/.settings/
 *.bak
+.gitnexus
